@@ -225,10 +225,45 @@ class _SettingsCard extends StatelessWidget {
         border: Border.all(color: palette.border, width: 1.5),
         boxShadow: palette.softShadow,
       ),
-      child: Column(
-        children: [
-          for (var i = 0; i < NotificationCategory.values.length; i++) ...[
-            if (i > 0) Divider(color: palette.border, height: 1),
+      clipBehavior: Clip.antiAlias,
+      child: Material(
+        color: Colors.transparent,
+        child: Column(
+          children: [
+            for (var i = 0; i < NotificationCategory.values.length; i++) ...[
+              if (i > 0) Divider(color: palette.border, height: 1),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                secondary: Container(
+                  width: 42,
+                  height: 42,
+                  decoration: BoxDecoration(
+                    color: palette.primary.withValues(alpha: 0.12),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    _iconFor(NotificationCategory.values[i]),
+                    color: palette.primary,
+                    size: 21,
+                  ),
+                ),
+                title: Text(
+                  NotificationCategory.values[i].label,
+                  style: DlwaqtiTextStyles.boldLabel(color: palette.ink)
+                      .copyWith(fontSize: 15),
+                ),
+                subtitle: Text(
+                  NotificationCategory.values[i].description,
+                  style: DlwaqtiTextStyles.meta(color: palette.muted),
+                ),
+                value: preferences.isEnabled(NotificationCategory.values[i]),
+                activeThumbColor: palette.onPrimary,
+                activeTrackColor: palette.primary,
+                onChanged: (enabled) =>
+                    onToggle(NotificationCategory.values[i], enabled),
+              ),
+            ],
+            Divider(color: palette.border, height: 1),
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               secondary: Container(
@@ -239,59 +274,28 @@ class _SettingsCard extends StatelessWidget {
                   shape: BoxShape.circle,
                 ),
                 child: Icon(
-                  _iconFor(NotificationCategory.values[i]),
+                  Icons.nightlight_round,
                   color: palette.primary,
                   size: 21,
                 ),
               ),
               title: Text(
-                NotificationCategory.values[i].label,
+                'ساعات الهدوء 🌙',
                 style: DlwaqtiTextStyles.boldLabel(color: palette.ink)
                     .copyWith(fontSize: 15),
               ),
               subtitle: Text(
-                NotificationCategory.values[i].description,
+                'من 11 بالليل لـ 7 الصبح التنبيه يستنى في الصندوق '
+                'من غير ما يزعجك',
                 style: DlwaqtiTextStyles.meta(color: palette.muted),
               ),
-              value: preferences.isEnabled(NotificationCategory.values[i]),
+              value: preferences.quietHoursEnabled,
               activeThumbColor: palette.onPrimary,
               activeTrackColor: palette.primary,
-              onChanged: (enabled) =>
-                  onToggle(NotificationCategory.values[i], enabled),
+              onChanged: onToggleQuietHours,
             ),
           ],
-          Divider(color: palette.border, height: 1),
-          SwitchListTile(
-            contentPadding: EdgeInsets.zero,
-            secondary: Container(
-              width: 42,
-              height: 42,
-              decoration: BoxDecoration(
-                color: palette.primary.withValues(alpha: 0.12),
-                shape: BoxShape.circle,
-              ),
-              child: Icon(
-                Icons.nightlight_round,
-                color: palette.primary,
-                size: 21,
-              ),
-            ),
-            title: Text(
-              'ساعات الهدوء 🌙',
-              style: DlwaqtiTextStyles.boldLabel(color: palette.ink)
-                  .copyWith(fontSize: 15),
-            ),
-            subtitle: Text(
-              'من 11 بالليل لـ 7 الصبح التنبيه يستنى في الصندوق '
-              'من غير ما يزعجك',
-              style: DlwaqtiTextStyles.meta(color: palette.muted),
-            ),
-            value: preferences.quietHoursEnabled,
-            activeThumbColor: palette.onPrimary,
-            activeTrackColor: palette.primary,
-            onChanged: onToggleQuietHours,
-          ),
-        ],
+        ),
       ),
     );
   }
