@@ -167,6 +167,15 @@
 /* audit fix: uniform screenshots + no horizontal scroll */
 html,body{overflow-x:clip}
 .shot img,.gal img,.phone img,.screens img,.gallery img{aspect-ratio:9/19.5;object-fit:cover;object-position:top center}
+
+/* auto-playing screenshots */
+.gal{scroll-behavior:smooth}
+.gal-dots{display:flex;justify-content:center;gap:8px;padding:2px 0 8px;flex-wrap:wrap;max-width:100%}
+.gal-dots button{width:10px;height:10px;border-radius:999px;border:0;padding:0;background:rgba(11,107,79,.25);cursor:pointer;transition:width .35s ease,background .35s ease}
+.gal-dots button.on{width:28px;background:var(--teal)}
+.phones .ph img{transition:opacity .45s ease}
+.phones .ph img.swap{opacity:0}
+@media (prefers-reduced-motion:reduce){.gal{scroll-behavior:auto}.gal-dots button,.phones .ph img{transition:none}}
 </style>
 </head>
 <body>
@@ -175,7 +184,7 @@ html,body{overflow-x:clip}
       <a class="brand" href="./"><img src="./assets/dlwaqti-icon.png" alt="أيقونة أخبار دلوقتي" /><span>أخبار <b>دلوقتي</b></span></a>
       <div class="head-actions">
         <a class="gh" href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti">مستودع GitHub</a>
-        <a class="dl-btn" href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.7/dlwaqti-news-2.5.7.apk">نزّل التطبيق ⚡</a>
+        <a class="dl-btn" href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.8/dlwaqti-news-2.5.8.apk">نزّل التطبيق ⚡</a>
       </div>
     </header>
   </div>
@@ -188,8 +197,8 @@ html,body{overflow-x:clip}
         <span class="pill">تطبيق الأخبار العربي اللي بيبدأ بمصر 🇪🇬</span>
         <h1>الخبر بيوصلك قبل<br />ما يبقى <span class="amb">ترند</span> ⚡</h1>
         <p>أخبار مصر أولاً، وبعدها العرب والعالم — في تطبيق واحد سريع، من غير إعلانات، من غير حساب، ومن غير لف ودوران.</p>
-        <a class="cta" href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.7/dlwaqti-news-2.5.7.apk">نزّل التطبيق دلوقتي <b>(APK للأندرويد)</b></a>
-        <div class="cta-note">تنزيل مباشر لإصدار v2.5.7 — مجاني، من غير حساب، ويشتغل على طول.</div>
+        <a class="cta" href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.8/dlwaqti-news-2.5.8.apk">نزّل التطبيق دلوقتي <b>(APK للأندرويد)</b></a>
+        <div class="cta-note">تنزيل مباشر لإصدار v2.5.8 — مجاني، من غير حساب، ويشتغل على طول.</div>
         <div class="phones">
           <div class="ph side l"><img src="./screenshots/257-onboarding.svg" alt="شاشة الترحيب الأولى" /></div>
           <div class="ph"><img src="./screenshots/257-home-light.svg" alt="الرئيسية — أخبار مصر (فاتح)" /></div>
@@ -199,7 +208,7 @@ html,body{overflow-x:clip}
     </div>
 
     <div class="stats">
-      <div class="stat"><div class="v">2.5.7</div><div class="k">الإصدار الحالي</div></div>
+      <div class="stat"><div class="v">2.5.8</div><div class="k">الإصدار الحالي</div></div>
       <div class="stat"><div class="v">61.6 ميجابايت</div><div class="k">حجم التطبيق</div></div>
       <div class="stat"><div class="v">مجاني</div><div class="k">بلا إعلانات ولا مشتريات</div></div>
       <div class="stat"><div class="v">—</div><div class="k">لا توجد تقييمات بعد</div></div>
@@ -208,13 +217,13 @@ html,body{overflow-x:clip}
     <section>
       <div class="giant giant-sec" aria-hidden="true">جديد جديد</div>
       <h2>إيه الجديد في الإصدار ده؟ <span class="u">🔥</span></h2>
-      <span class="ver-tag">الإصدار 2.5.7</span>
+      <span class="ver-tag">الإصدار 2.5.8</span>
       <div class="new-grid">
         <div class="new-card"><div class="n">1</div><p>مصادر مباشرة رسمية: أخبار مصر من خلاصات المصري اليوم واليوم السابع، والوطن العربي من سكاي نيوز عربية والجزيرة نت وبي بي سي عربي، وقسم الصحة من خلاصة «صحة وطب» في اليوم السابع، وقسم الرياضة من خلاصة «أخبار الرياضة» في اليوم السابع وخلاصة رياضة سكاي نيوز عربية.</p></div>
         <div class="new-card"><div class="n">2</div><p>شارات ثقة على كل خبر: «أكدته N مصادر» أو «مصدر واحد — لسه مش مؤكد»، وشريط «عاجل» للأخبار المؤكدة بس.</p></div>
         <div class="new-card"><div class="n">3</div><p>«اتأكد بنفسك 🔎»: الصق أي خبر شفته على السوشيال ميديا وهنشوف مصادرنا نشرته ولا لا، ومين أكّده.</p></div>
         <div class="new-card"><div class="n">4</div><p>شريط حي فيه طقس القاهرة والدولار والدهب عيار ٢١ ومباريات الدوري، و«صباحك في دقيقة» وبحث في الأرشيف وكتم مصادر وكلمات وترتيب الأقسام على مزاجك.</p></div>
-        <div class="new-card"><div class="n">5</div><p>إصلاحات 2.5.7: قسم الرياضة بقى بيتغذى كمان من خلاصة رياضة سكاي نيوز عربية جنب «أخبار الرياضة» في اليوم السابع، والأخبار القديمة بتتشال. وقبلها إصلاحات 2.5.6: قسما الصحة والرياضة بقوا أحدث — إعادة محاولة تلقائية للمصدر، والأخبار القديمة بتتشال لما فيه أحدث منها. وقبلها إصلاحات 2.5.5: قسم الصحة بقى بيتغذى مباشرة من خلاصة «صحة وطب» وقسم الرياضة من خلاصة «أخبار الرياضة» في اليوم السابع، فبقوا مليانين أخبار حديثة في موضوعهم. وقبلها إصلاحات 2.5.4: أخبار الكوارث والحوادث ما بقتش تدخل أقسام الصحة والرياضة، فكل قسم بقى في موضوعه. وقبلها إصلاحات 2.5.3: كارت الدهب بقى بيبين اسم مصدره زي باقي كروت الشريط الحي. وقبلها إصلاحات 2.5.2: وقت تحديث الشريط الحي بقى ظاهر على البيانات الجديدة والمحفوظة، وفلتر يخلي أخبار الصحة والرياضة في موضوعها، وتباين أوضح لأيقونات الأقسام — وفوقها إصلاحات 2.5.1: الشريط الحي ظاهر على الرئيسية، واسم التطبيق تحت الأيقونة «أخبار دلوقتي»، وأيقونات مميزة بهوية التطبيق.</p></div>
+        <div class="new-card"><div class="n">5</div><p>إصلاحات 2.5.8: صور الأخبار بقت أوضح وأكمل، فالخبر بيبان بصورته بدل ما يظهر من غير صورة. وقبلها إصلاحات 2.5.7: قسم الرياضة بقى بيتغذى كمان من خلاصة رياضة سكاي نيوز عربية جنب «أخبار الرياضة» في اليوم السابع، والأخبار القديمة بتتشال. وقبلها إصلاحات 2.5.6: قسما الصحة والرياضة بقوا أحدث — إعادة محاولة تلقائية للمصدر، والأخبار القديمة بتتشال لما فيه أحدث منها. وقبلها إصلاحات 2.5.5: قسم الصحة بقى بيتغذى مباشرة من خلاصة «صحة وطب» وقسم الرياضة من خلاصة «أخبار الرياضة» في اليوم السابع، فبقوا مليانين أخبار حديثة في موضوعهم. وقبلها إصلاحات 2.5.4: أخبار الكوارث والحوادث ما بقتش تدخل أقسام الصحة والرياضة، فكل قسم بقى في موضوعه. وقبلها إصلاحات 2.5.3: كارت الدهب بقى بيبين اسم مصدره زي باقي كروت الشريط الحي. وقبلها إصلاحات 2.5.2: وقت تحديث الشريط الحي بقى ظاهر على البيانات الجديدة والمحفوظة، وفلتر يخلي أخبار الصحة والرياضة في موضوعها، وتباين أوضح لأيقونات الأقسام — وفوقها إصلاحات 2.5.1: الشريط الحي ظاهر على الرئيسية، واسم التطبيق تحت الأيقونة «أخبار دلوقتي»، وأيقونات مميزة بهوية التطبيق.</p></div>
       </div>
     </section>
 
@@ -251,7 +260,7 @@ html,body{overflow-x:clip}
     <section>
       <div class="giant giant-sec" aria-hidden="true">شوفه شوفه</div>
       <h2>شوفه <span class="u">بعينك</span> 👀</h2>
-      <p class="sub">لقطات حقيقية من التطبيق — اسحب واتفرّج</p>
+      <p class="sub">لقطات حقيقية من التطبيق — بتتحرك لوحدها، واسحب أو دوس على النقط عشان تتحكم</p>
       <div class="gal">
         <figure><div class="ph"><img src="./screenshots/257-onboarding.svg" alt="شاشة الترحيب الأولى — أخبار مصر أولاً" loading="lazy" /></div><figcaption>شاشة الترحيب الأولى — أخبار مصر أولاً</figcaption></figure>
         <figure><div class="ph"><img src="./screenshots/257-home-light.svg" alt="الرئيسية — أخبار مصر والشريط الحي (فاتح)" loading="lazy" /></div><figcaption>الرئيسية — أخبار مصر والشريط الحي (فاتح)</figcaption></figure>
@@ -262,6 +271,7 @@ html,body{overflow-x:clip}
         <figure><div class="ph"><img src="./screenshots/257-settings.svg" alt="الإعدادات — بياناتك على جهازك" loading="lazy" /></div><figcaption>الإعدادات — بياناتك على جهازك</figcaption></figure>
         <figure><div class="ph"><img src="./screenshots/257-save-share.svg" alt="احفظ وشارك — شاشة الترحيب الأخيرة" loading="lazy" /></div><figcaption>احفظ وشارك — شاشة الترحيب الأخيرة</figcaption></figure>
       </div>
+      <div class="gal-dots" role="tablist" aria-label="التنقل بين لقطات التطبيق"></div>
     </section>
 
     <section>
@@ -282,7 +292,7 @@ html,body{overflow-x:clip}
       <h2>بيانات <span class="u">التطبيق</span></h2>
       <div class="data">
         <div class="giant" aria-hidden="true">دلوقتي</div>
-        <div class="row"><span>الإصدار</span><b>2.5.7 (14)</b></div>
+        <div class="row"><span>الإصدار</span><b>2.5.8 (15)</b></div>
         <div class="row"><span>حجم التطبيق (APK)</span><b>61.6 ميجابايت</b></div>
         <div class="row"><span>تاريخ التحديث</span><b>2026-12-13</b></div>
         <div class="row"><span>الحد الأدنى لأندرويد</span><b>Android 7.0 (API 24)</b></div>
@@ -314,8 +324,8 @@ html,body{overflow-x:clip}
       <img src="./assets/dlwaqti-icon.png" alt="أيقونة أخبار دلوقتي" />
       <h2>جاهز تعرف الخبر <span class="amb">دلوقتي؟</span> ⚡</h2>
       <p>نزّل «أخبار دلوقتي» وخلي أخبار مصر والعرب والعالم توصلك أول بأول — مجاني، من غير إعلانات، ومن غير حساب.</p>
-      <a class="cta" href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.7/dlwaqti-news-2.5.7.apk">نزّل التطبيق دلوقتي <b>(APK للأندرويد)</b></a>
-      <div class="cta-note">إصدار v2.5.7 · 61.6 ميجابايت · أندرويد 7.0 فأحدث</div>
+      <a class="cta" href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.8/dlwaqti-news-2.5.8.apk">نزّل التطبيق دلوقتي <b>(APK للأندرويد)</b></a>
+      <div class="cta-note">إصدار v2.5.8 · 61.6 ميجابايت · أندرويد 7.0 فأحدث</div>
     </div>
   </div>
 
@@ -323,5 +333,77 @@ html,body{overflow-x:clip}
     <div class="giant" aria-hidden="true">دلوقتي دلوقتي</div>
     <p><span class="fb">أخبار <b>دلوقتي</b></span> ⚡ — اقرأ <a href="./privacy.html">سياسة الخصوصية</a> — لقيت مشكلة أو عندك اقتراح؟ كلّمنا على <a href="https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/issues">صفحة المشكلات على GitHub</a>.</p>
   </footer>
+
+<script>
+(function(){
+  var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  /* gallery auto-play */
+  var gal=document.querySelector('.gal');
+  var dotsBox=document.querySelector('.gal-dots');
+  if(gal&&dotsBox){
+    var figs=Array.prototype.slice.call(gal.querySelectorAll('figure'));
+    var idx=0,timer=null,resumeT=null,paused=false,programmatic=false;
+    figs.forEach(function(f,i){
+      var b=document.createElement('button');
+      b.type='button';b.setAttribute('aria-label','لقطة '+(i+1));
+      b.addEventListener('click',function(){go(i);pauseTemp();});
+      dotsBox.appendChild(b);
+    });
+    var dots=Array.prototype.slice.call(dotsBox.children);
+    function mark(){dots.forEach(function(d,i){d.classList.toggle('on',i===idx);});}
+    function go(i){
+      idx=(i+figs.length)%figs.length;mark();
+      programmatic=true;
+      gal.scrollTo({left:figs[idx].offsetLeft-gal.offsetLeft-4,behavior:reduced?'auto':'smooth'});
+      setTimeout(function(){programmatic=false;},700);
+    }
+    function nearest(){
+      var best=0,bd=1e12;
+      figs.forEach(function(f,i){var d=Math.abs((f.offsetLeft-gal.offsetLeft-4)-gal.scrollLeft);if(d<bd){bd=d;best=i;}});
+      return best;
+    }
+    gal.addEventListener('scroll',function(){if(!programmatic){idx=nearest();mark();}},{passive:true});
+    function start(){if(reduced||timer)return;timer=setInterval(function(){if(!paused&&!document.hidden)go(idx+1);},3000);}
+    function pauseTemp(){paused=true;clearTimeout(resumeT);resumeT=setTimeout(function(){paused=false;},6000);}
+    ['pointerdown','touchstart','wheel'].forEach(function(ev){gal.addEventListener(ev,pauseTemp,{passive:true});});
+    gal.addEventListener('mouseenter',function(){paused=true;});
+    gal.addEventListener('mouseleave',function(){paused=false;});
+    gal.addEventListener('focusin',function(){paused=true;});
+    gal.addEventListener('focusout',function(){paused=false;});
+    mark();start();
+  }
+  /* hero phones auto-rotate */
+  var heroImgs=Array.prototype.slice.call(document.querySelectorAll('.phones .ph img'));
+  if(heroImgs.length&&!reduced){
+    var shots=[
+      ['./screenshots/257-onboarding.svg','شاشة الترحيب الأولى'],
+      ['./screenshots/257-home-light.svg','الرئيسية — أخبار مصر (فاتح)'],
+      ['./screenshots/257-home-dark.svg','الرئيسية — أخبار مصر (داكن)'],
+      ['./screenshots/257-health.svg','قسم الصحة — أخبار حديثة في موضوعها'],
+      ['./screenshots/257-sports.svg','قسم الرياضة'],
+      ['./screenshots/257-gold.svg','الشريط الحي — كارت الدهب بمصدره ووقت تحديثه'],
+      ['./screenshots/257-settings.svg','الإعدادات — بياناتك على جهازك'],
+      ['./screenshots/257-save-share.svg','احفظ وشارك — شاشة الترحيب الأخيرة']
+    ];
+    shots.forEach(function(sh){var im=new Image();im.src=sh[0];});
+    var step=0,hPaused=false;
+    var phones=document.querySelector('.phones');
+    if(phones){
+      phones.addEventListener('mouseenter',function(){hPaused=true;});
+      phones.addEventListener('mouseleave',function(){hPaused=false;});
+      phones.addEventListener('touchstart',function(){hPaused=true;setTimeout(function(){hPaused=false;},6000);},{passive:true});
+    }
+    setInterval(function(){
+      if(hPaused||document.hidden)return;
+      step=(step+1)%shots.length;
+      heroImgs.forEach(function(img,i){
+        var sh=shots[(step+i)%shots.length];
+        img.classList.add('swap');
+        setTimeout(function(){img.src=sh[0];img.alt=sh[1];img.onload=function(){img.classList.remove('swap');};setTimeout(function(){img.classList.remove('swap');},350);},220);
+      });
+    },3000);
+  }
+})();
+</script>
 </body>
 </html>
