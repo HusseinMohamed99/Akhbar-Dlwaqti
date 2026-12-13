@@ -1,6 +1,11 @@
 import 'package:breaking_news/core/services/notifications/notification_models.dart';
 import 'package:breaking_news/core/services/notifications/notification_service.dart';
+import 'package:breaking_news/modules/notifications/notifications_screen.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
+import 'package:breaking_news/shared/l10n/arabic_localizations.dart';
+import 'package:breaking_news/shared/styles/dlwaqti_theme.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:breaking_news/shared/models/article.dart';
 import 'package:breaking_news/shared/network/local/cache_helper.dart';
 import 'package:breaking_news/shared/network/remote/dio_helper.dart';
@@ -244,6 +249,30 @@ void main() {
       );
       expect(restored.notificationInbox, hasLength(1));
       expect(restored.unreadNotificationCount, 1);
+    });
+
+    testWidgets('notifications screen renders without ListTile assertion',
+        (tester) async {
+      final cubit = NewsCubit(
+        notificationService: _FakeNotificationService(),
+      );
+      addTearDown(cubit.close);
+      await tester.pumpWidget(
+        BlocProvider<NewsCubit>.value(
+          value: cubit,
+          child: MaterialApp(
+            locale: const Locale('ar'),
+            supportedLocales: const [Locale('ar')],
+            localizationsDelegates: ArabicLocalizations.delegates,
+            theme: DlwaqtiTheme.light,
+            home: const NotificationsScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(SwitchListTile), findsWidgets);
+      expect(tester.takeException(), isNull);
     });
   });
 }
