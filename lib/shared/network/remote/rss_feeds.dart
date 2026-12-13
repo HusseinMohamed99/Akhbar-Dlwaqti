@@ -101,6 +101,17 @@ class RssFeeds {
       url: 'https://www.youm7.com/rss/SectionRss?SectionID=298',
       section: 'egypt',
     ),
+    // Second independent sports source (verified live 2026-12-13,
+    // 100 fresh items): on the Mac emulator the single اليوم السابع
+    // sports fetch kept failing cold (2.5.5/2.5.6) while health
+    // passed warm, leaving رياضة with weeks-old NewsAPI items.
+    // A different CDN means one blocked/slow host can't starve it.
+    RssFeedDefinition(
+      id: 'skynewsarabia-sports',
+      sourceName: 'سكاي نيوز عربية',
+      url: 'https://www.skynewsarabia.com/rss/sport.xml',
+      section: 'egypt',
+    ),
   ];
 
   static const List<RssFeedDefinition> all = [
@@ -346,7 +357,7 @@ class RssFeedClient {
             Dio(
               BaseOptions(
                 connectTimeout: const Duration(seconds: 15),
-                receiveTimeout: const Duration(seconds: 30),
+                receiveTimeout: const Duration(seconds: 45),
                 responseType: ResponseType.plain,
                 headers: const {
                   'User-Agent': 'DlwaqtiNews/2.4 (RSS reader)',
@@ -374,18 +385,21 @@ class RssFeedClient {
 
   /// All feeds for a section merged; failures are skipped silently
   /// (the caller falls back to NewsAPI / cache and labels honestly).
-  /// Each feed gets one retry: اليوم السابع can take ~30s cold, and a
+  /// Each feed gets two retries with backoff: اليوم السابع can take ~30s cold, and a
   /// single timed-out sports fetch in 2.5.5 left the chip with only
   /// weeks-old NewsAPI items while health (already warm) passed.
   Future<List<Article>> fetchSection(List<RssFeedDefinition> feeds) async {
     final results = await Future.wait(
       feeds.map((feed) async {
-        for (var attempt = 0; attempt < 2; attempt++) {
+        for (var attempt = 0; attempt < 3; attempt++) {
           try {
             final articles = await fetchFeed(feed);
             if (articles.isNotEmpty) return articles;
           } catch (_) {
-            // fall through to the single retry
+            // fall through to the next retry
+          }
+          if (attempt < 2) {
+            await Future<void>.delayed(Duration(seconds: 2 + attempt * 3));
           }
         }
         return <Article>[];

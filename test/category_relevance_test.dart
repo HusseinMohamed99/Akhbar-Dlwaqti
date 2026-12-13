@@ -1,5 +1,6 @@
 import 'package:breaking_news/shared/models/article.dart';
 import 'package:breaking_news/shared/network/remote/news_queries.dart';
+import 'package:breaking_news/shared/network/remote/rss_feeds.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -223,14 +224,61 @@ void main() {
       expect(result.length, 12);
     });
 
-    test('stale items kept to fill when fewer than 10 fresh', () {
+    test('stale items dropped whenever any fresh item exists (2.5.7)', () {
+      // Mac 2.5.6: only 2 fresh NewsAPI items, so the old policy kept
+      // an 11-day-old headline third. Any fresh item now drops stale.
       final pool = [
-        item('خبر قديم', const Duration(days: 27)),
-        item('خبر حديث', const Duration(hours: 3)),
+        item('مباشر حفل جوائز الاتحاد الأفريقي', const Duration(days: 11)),
+        item('خبر حديث', const Duration(days: 2)),
         item('خبر أقدم', const Duration(days: 18)),
       ];
       final result = CategoryFeedPolicy.apply(pool, now: now);
-      expect(result.map((a) => a.title), ['خبر حديث', 'خبر أقدم', 'خبر قديم']);
+      expect(result.map((a) => a.title), ['خبر حديث']);
+    });
+
+    test('all-stale pool kept whole, sorted newest first', () {
+      final pool = [
+        item('خبر قديم', const Duration(days: 27)),
+        item('خبر أقدم', const Duration(days: 18)),
+      ];
+      final result = CategoryFeedPolicy.apply(pool, now: now);
+      expect(result.map((a) => a.title), ['خبر أقدم', 'خبر قديم']);
+    });
+
+    test('captured youm7 sports payload surfaces fresh, newest first', () {
+      // Real SectionID=298 items captured 2026-12-13 (Arabic dates).
+      const xml = '<rss><channel>'
+          '<item><title><![CDATA[الأهلي في ديسمبر.. كيف يوازن قمصان بين '
+          'الدوري والكونفدرالية؟]]></title>'
+          '<pubDate>الأحد، 13 ديسمبر 2026 09:00 م</pubDate></item>'
+          '<item><title><![CDATA[لجنة الحكام تغلق ملف الاستعانة بـ عمر '
+          'أرتان فى الدوري المصري]]></title>'
+          '<pubDate>الأحد، 13 ديسمبر 2026 08:30 م</pubDate></item>'
+          '<item><title><![CDATA[الزمالك يفوز على سيتى كلوب ويصعد لدور '
+          'الـ16 بكأس مصر لكرة اليد]]></title>'
+          '<pubDate>الأحد، 13 ديسمبر 2026 06:58 م</pubDate></item>'
+          '</channel></rss>';
+      final parsed = RssParser.parse(xml,
+          sourceName: 'اليوم السابع', sourceId: 'youm7-sports');
+      expect(parsed.length, 3);
+      final kept = parsed
+          .where((a) => CategoryRelevance.isRelevant(
+              'sports', a.title, a.description,
+              sectionFeed: true))
+          .toList();
+      expect(kept.length, 3);
+      final pool = [
+        ...kept,
+        item('مباشر حفل جوائز الاتحاد الأفريقي', const Duration(days: 11)),
+      ];
+      final result = CategoryFeedPolicy.apply(pool, now: now);
+      expect(result.length, 3);
+      expect(result.first.title, contains('الأهلي في ديسمبر'));
+      expect(
+          result.every((a) =>
+              a.publishedAt != null &&
+              now.difference(a.publishedAt!) <= const Duration(days: 7)),
+          isTrue);
     });
 
     test('undated items sort last and drop when 10+ fresh exist', () {

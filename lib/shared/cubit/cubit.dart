@@ -363,8 +363,8 @@ class NewsCubit extends Cubit<NewsStates> {
       }
       var articles = _annotate([...rssArticles, ...fetched]);
       if (category.key != 'all') {
-        // صحة/رياضة: newest first; drop >7-day-old items when at
-        // least 10 fresher ones exist (2.5.6 stale «مباشر» fix).
+        // صحة/رياضة: newest first; drop >7-day-old items whenever
+        // any fresh item exists (stale «مباشر» fix).
         articles = CategoryFeedPolicy.apply(articles);
       }
       _egyptFeeds[category.key] = articles;
