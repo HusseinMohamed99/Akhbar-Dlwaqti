@@ -65,8 +65,8 @@ class NewsQueries {
     EgyptCategoryFilter(
       key: 'health',
       label: 'صحة',
-      query: '(وزارة الصحة OR هيئة الدواء OR التأمين الصحي OR الصحة العالمية '
-          'OR لقاح OR أطباء OR مستشفيات)',
+      query: 'مصر AND (وزارة الصحة OR هيئة الدواء OR التأمين الصحي '
+          'OR لقاح OR أطباء OR مستشفيات OR صحة)',
       probedTotalResults: 25,
     ),
     EgyptCategoryFilter(
