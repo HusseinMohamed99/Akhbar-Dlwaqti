@@ -13,17 +13,27 @@ String _normalizedTitle(Article article) {
 
 /// Removes duplicates by article key first, then by normalized title,
 /// keeping the first (freshest, since feeds are newest-first) copy.
+/// Exception: when the kept copy has no image and a duplicate does,
+/// the copy with the image takes its place — المصري اليوم ships no
+/// images, so its copy must not hide اليوم السابع's photo of the
+/// same story.
 List<Article> dedupeArticles(List<Article> articles) {
-  final seenKeys = <String>{};
-  final seenTitles = <String>{};
+  final indexByKey = <String, int>{};
+  final indexByTitle = <String, int>{};
   final result = <Article>[];
   for (final article in articles) {
     final key = article.bookmarkKey;
     final title = _normalizedTitle(article);
-    if (seenKeys.contains(key)) continue;
-    if (title.isNotEmpty && seenTitles.contains(title)) continue;
-    seenKeys.add(key);
-    if (title.isNotEmpty) seenTitles.add(title);
+    final existingIndex =
+        indexByKey[key] ?? (title.isEmpty ? null : indexByTitle[title]);
+    if (existingIndex != null) {
+      if (!result[existingIndex].hasImage && article.hasImage) {
+        result[existingIndex] = article;
+      }
+      continue;
+    }
+    indexByKey[key] = result.length;
+    if (title.isNotEmpty) indexByTitle[title] = result.length;
     result.add(article);
   }
   return result;
