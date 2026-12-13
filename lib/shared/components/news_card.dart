@@ -2,6 +2,7 @@ import 'package:breaking_news/modules/article/article_detail_screen.dart';
 import 'package:breaking_news/shared/components/article_date.dart';
 import 'package:breaking_news/shared/components/article_image.dart';
 import 'package:breaking_news/shared/components/source_avatar.dart';
+import 'package:breaking_news/shared/components/trust_badge.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/cubit/states.dart';
 import 'package:breaking_news/shared/models/article.dart';
@@ -132,6 +133,8 @@ class NewsCard extends StatelessWidget {
                             ),
                         ],
                       ),
+                      const SizedBox(height: 8),
+                      TrustBadge(article: article, compact: true),
                     ],
                   ),
                 ),

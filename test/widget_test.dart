@@ -582,7 +582,9 @@ void main() {
       await tester.pump();
 
       expect(find.byType(StoriesRingsRow), findsOneWidget);
-      expect(find.byType(BreakingPulseBar), findsOneWidget);
+      // Single-source fake headlines never become «عاجل» anymore.
+      expect(find.byType(BreakingPulseBar), findsNothing);
+      expect(find.text('مصدر واحد — لسه مش مؤكد'), findsWidgets);
       expect(find.text('مصر'), findsOneWidget);
       expect(find.text('العالم العربي'), findsOneWidget);
       expect(find.text('العالم'), findsOneWidget);
@@ -703,7 +705,7 @@ void main() {
       expect(find.text('مصر'), findsOneWidget);
       expect(find.text('الخلاصة في سطرين'), findsOneWidget);
       expect(find.text('وصف تفصيلي للخبر المصري.'), findsOneWidget);
-      expect(find.text('قراءة المقال كاملاً'), findsOneWidget);
+      expect(find.text('الخبر من المصدر الأصلي'), findsOneWidget);
       expect(find.text('المحتوى الكامل للخبر المصري'), findsOneWidget);
       expect(find.textContaining('[+450 chars]'), findsNothing);
 
@@ -771,7 +773,7 @@ void main() {
       expect(enHeadlineDir, TextDirection.ltr);
       // Summary box is hidden when description is empty.
       expect(find.text('الخلاصة في سطرين'), findsNothing);
-      expect(find.text('قراءة المقال كاملاً'), findsOneWidget);
+      expect(find.text('اقرأ الخبر كاملًا من المصدر'), findsOneWidget);
     });
 
     testWidgets(

@@ -91,6 +91,8 @@ class _MyAppState extends State<MyApp> {
         );
       },
     );
+    _newsCubit.loadLiveData();
+    _newsCubit.maybeNotifyMorningDigest();
     if (_gateResult.decision == AppGateDecision.ready) {
       _newsCubit.getGeneral();
     }

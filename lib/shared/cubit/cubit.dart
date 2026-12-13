@@ -2,11 +2,15 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:breaking_news/core/preferences/app_theme_preference.dart';
+import 'package:breaking_news/core/digest/morning_digest.dart';
 import 'package:breaking_news/core/preferences/followed_topics.dart';
+import 'package:breaking_news/core/preferences/source_preferences.dart';
+import 'package:breaking_news/core/services/live_data.dart';
 import 'package:breaking_news/core/services/notifications/notification_models.dart';
 import 'package:breaking_news/core/services/cache/feed_cache.dart';
 import 'package:breaking_news/core/services/notifications/notification_service.dart';
 import 'package:breaking_news/core/utils/article_feed_quality.dart';
+import 'package:breaking_news/core/trust/corroboration.dart';
 import 'package:breaking_news/core/utils/article_sorting.dart';
 import 'package:breaking_news/modules/business/business_screen.dart';
 import 'package:breaking_news/modules/entertainment/entertainment_screen.dart';
@@ -21,6 +25,7 @@ import 'package:breaking_news/shared/models/source_info.dart';
 import 'package:breaking_news/shared/network/local/cache_helper.dart';
 import 'package:breaking_news/shared/network/remote/dio_helper.dart';
 import 'package:breaking_news/shared/network/remote/news_queries.dart';
+import 'package:breaking_news/shared/network/remote/rss_feeds.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -28,7 +33,19 @@ class NewsCubit extends Cubit<NewsStates> {
   NewsCubit({
     NewsApiClient? apiClient,
     NotificationService? notificationService,
+    RssFeedClient? rssClient,
+    LiveDataClient? liveDataClient,
   })  : _apiClient = apiClient ?? NewsApiClient(),
+        _rssClient = rssClient ??
+            (apiClient == null ? RssFeedClient() : RssFeedClient.disabled()),
+        _liveDataClient = liveDataClient ??
+            (apiClient == null ? LiveDataClient() : LiveDataClient.disabled()),
+        sourcePreferences = SourcePreferences.decode(
+          CacheHelper.getString(key: sourcePreferencesKey),
+        ),
+        liveSnapshot = LiveSnapshot.decode(
+          CacheHelper.getString(key: liveSnapshotKey),
+        ),
         _notificationService =
             notificationService ?? LocalNotificationService(),
         recentSearches = CacheHelper.getStringList(key: recentSearchesKey),
@@ -70,10 +87,15 @@ class NewsCubit extends Cubit<NewsStates> {
   static const String themePreferenceKey = 'theme_mode';
   static const String followedTopicsKey = 'followed_topics';
   static const String customTopicsKey = 'custom_topics';
+  static const String sourcePreferencesKey = 'source_preferences';
+  static const String liveSnapshotKey = 'live_snapshot';
+  static const String lastDigestDateKey = 'last_digest_date';
   static const int maxReadingHistoryEntries = 50;
   static const int maxCachedFeedArticles = 30;
 
   final NewsApiClient _apiClient;
+  final RssFeedClient _rssClient;
+  final LiveDataClient _liveDataClient;
   final NotificationService _notificationService;
 
   int currentIndex = 0;
@@ -298,14 +320,27 @@ class NewsCubit extends Cubit<NewsStates> {
     emit(NewsEgyptLoadingState());
 
     try {
-      final fetched = await _apiClient.getEverything(
-        query: category.query,
-        language: 'ar',
-        sortBy: 'publishedAt',
-        pageSize: feedPageSize,
-      );
+      final rssFuture = category.key == 'all'
+          ? _rssClient.fetchSection(RssFeeds.egypt)
+          : Future<List<Article>>.value(<Article>[]);
+      List<Article> fetched = <Article>[];
+      Object? apiError;
+      try {
+        fetched = await _apiClient.getEverything(
+          query: category.query,
+          language: 'ar',
+          sortBy: 'publishedAt',
+          pageSize: feedPageSize,
+        );
+      } catch (error) {
+        apiError = error;
+      }
+      final rssArticles = await rssFuture;
       if (isClosed) return;
-      final articles = dedupeArticles(fetched);
+      if (fetched.isEmpty && rssArticles.isEmpty && apiError != null) {
+        throw apiError;
+      }
+      final articles = _annotate([...rssArticles, ...fetched]);
       _egyptFeeds[category.key] = articles;
       _egyptPages[category.key] = 1;
       if (fetched.length >= feedPageSize) {
@@ -354,7 +389,7 @@ class NewsCubit extends Cubit<NewsStates> {
       if (fetched.length < feedPageSize) {
         _egyptHasMore.remove(category.key);
       }
-      _egyptFeeds[category.key] = dedupeArticles(
+      _egyptFeeds[category.key] = _annotate(
         <Article>[...?_egyptFeeds[category.key], ...fetched],
       );
       isEgyptLoadingMore = false;
@@ -387,7 +422,7 @@ class NewsCubit extends Cubit<NewsStates> {
       _arabWorldPage = nextPage;
       arabWorldHasMore = fetched.length >= feedPageSize;
       _arabWorldArticles =
-          dedupeArticles(<Article>[..._arabWorldArticles, ...fetched]);
+          _annotate(<Article>[..._arabWorldArticles, ...fetched]);
       isArabWorldLoadingMore = false;
       emit(NewsArabWorldSuccessState());
     } catch (_) {
@@ -411,13 +446,17 @@ class NewsCubit extends Cubit<NewsStates> {
 
   Future<void> loadArabSources({bool forceRefresh = false}) async {
     if (!forceRefresh && arabSources.isNotEmpty) return;
+    final rssSources =
+        RssFeeds.arabWorld.map((feed) => feed.sourceInfo).toList();
     try {
       final sources = await _apiClient.getSources(language: 'ar');
       if (isClosed) return;
-      arabSources = sources;
+      arabSources = <SourceInfo>[...rssSources, ...sources];
       emit(NewsArabSourcesSuccessState());
     } catch (_) {
-      // Non-fatal: the Arab World feed still works via `everything`.
+      // Non-fatal: direct RSS sources still work without NewsAPI.
+      arabSources = rssSources;
+      emit(NewsArabSourcesSuccessState());
     }
   }
 
@@ -464,18 +503,37 @@ class NewsCubit extends Cubit<NewsStates> {
 
     try {
       List<Article> articles;
+      final rssFeed =
+          sourceId == null ? null : RssFeeds.bySourceInfoId(sourceId);
       if (sourceId == null) {
-        final fetched = await _apiClient.getEverything(
-          query: NewsQueries.arabWorldQuery,
-          language: 'ar',
-          sortBy: 'publishedAt',
-          pageSize: feedPageSize,
-        );
+        final rssFuture = _rssClient.fetchSection(RssFeeds.arabWorld);
+        List<Article> fetched = <Article>[];
+        Object? apiError;
+        try {
+          fetched = await _apiClient.getEverything(
+            query: NewsQueries.arabWorldQuery,
+            language: 'ar',
+            sortBy: 'publishedAt',
+            pageSize: feedPageSize,
+          );
+        } catch (error) {
+          apiError = error;
+        }
+        final rssArticles = await rssFuture;
         if (isClosed) return;
-        articles = dedupeArticles(fetched);
+        if (fetched.isEmpty && rssArticles.isEmpty && apiError != null) {
+          throw apiError;
+        }
+        articles = _annotate([...rssArticles, ...fetched]);
         _arabWorldArticles = articles;
         _arabWorldPage = 1;
         arabWorldHasMore = fetched.length >= feedPageSize;
+      } else if (rssFeed != null) {
+        articles = _annotate(
+          await _rssClient.fetchFeed(rssFeed),
+        );
+        if (isClosed) return;
+        _arabSourceFeeds[sourceId] = articles;
       } else {
         articles = await _apiClient.getTopHeadlinesBySources([sourceId]);
         if (isClosed) return;
@@ -536,7 +594,7 @@ class NewsCubit extends Cubit<NewsStates> {
         worldSourceIds,
       );
       if (isClosed) return;
-      worldArticles = dedupeArticles(articles);
+      worldArticles = _annotate(articles);
       isWorldLoading = false;
       worldError = null;
       emit(NewsWorldSuccessState());
@@ -1233,6 +1291,188 @@ class NewsCubit extends Cubit<NewsStates> {
         value: preference == AppThemePreference.dark,
       );
     }
+  }
+
+  // --- Source personalization, live data, verify, digest, archive ---
+
+  SourcePreferences sourcePreferences;
+  LiveSnapshot? liveSnapshot;
+  bool isLiveDataLoading = false;
+
+  /// Annotates corroboration while respecting muted sources/keywords.
+  List<Article> _annotate(List<Article> pool) {
+    return Corroboration.annotate(
+      pool.where((a) => !sourcePreferences.isTitleMuted(a.title)).toList(),
+      mutedSources: sourcePreferences.mutedSources,
+    );
+  }
+
+  Future<void> _persistSourcePreferences() async {
+    await CacheHelper.putString(
+      key: sourcePreferencesKey,
+      value: sourcePreferences.encode(),
+    );
+    if (!isClosed) emit(NewsSettingsChangedState());
+  }
+
+  Future<void> toggleMutedSource(String sourceName) async {
+    final key = sourceName.trim().toLowerCase();
+    final muted = {...sourcePreferences.mutedSources};
+    if (!muted.remove(key)) muted.add(key);
+    sourcePreferences = sourcePreferences.copyWith(mutedSources: muted);
+    await _persistSourcePreferences();
+    unawaited(refreshCurrentSection());
+  }
+
+  Future<void> addMutedKeyword(String keyword) async {
+    final trimmed = keyword.trim();
+    if (trimmed.isEmpty || sourcePreferences.mutedKeywords.contains(trimmed)) {
+      return;
+    }
+    sourcePreferences = sourcePreferences.copyWith(
+      mutedKeywords: [...sourcePreferences.mutedKeywords, trimmed],
+    );
+    await _persistSourcePreferences();
+    unawaited(refreshCurrentSection());
+  }
+
+  Future<void> removeMutedKeyword(String keyword) async {
+    sourcePreferences = sourcePreferences.copyWith(
+      mutedKeywords: sourcePreferences.mutedKeywords
+          .where((item) => item != keyword)
+          .toList(),
+    );
+    await _persistSourcePreferences();
+    unawaited(refreshCurrentSection());
+  }
+
+  Future<void> moveSection(String sectionKey, int delta) async {
+    final order = [...sourcePreferences.sectionOrder];
+    final index = order.indexOf(sectionKey);
+    final target = index + delta;
+    if (index < 0 || target < 0 || target >= order.length) return;
+    order.removeAt(index);
+    order.insert(target, sectionKey);
+    sourcePreferences = sourcePreferences.copyWith(sectionOrder: order);
+    await _persistSourcePreferences();
+  }
+
+  List<NewsSection> get orderedSections => sourcePreferences.sectionOrder
+      .map(
+        (key) => switch (key) {
+          'arabWorld' => NewsSection.arabWorld,
+          'world' => NewsSection.world,
+          _ => NewsSection.egypt,
+        },
+      )
+      .toList();
+
+  /// Live prices/weather/matches; cached snapshot shows honestly
+  /// labeled as stale when the refresh fails.
+  Future<void> loadLiveData({bool forceRefresh = false}) async {
+    if (isLiveDataLoading) return;
+    if (!forceRefresh &&
+        liveSnapshot != null &&
+        DateTime.now().difference(liveSnapshot!.fetchedAt) <
+            const Duration(minutes: 15)) {
+      return;
+    }
+    isLiveDataLoading = true;
+    try {
+      final fresh = await _liveDataClient.fetch();
+      if (isClosed) return;
+      if (!fresh.isEmpty) {
+        liveSnapshot = fresh;
+        await CacheHelper.putString(
+          key: liveSnapshotKey,
+          value: fresh.encode(),
+        );
+      }
+    } catch (_) {
+      // Keep the cached snapshot; the strip labels it as old.
+    } finally {
+      isLiveDataLoading = false;
+      if (!isClosed) emit(NewsSettingsChangedState());
+    }
+  }
+
+  /// «اتأكد بنفسك»: searches wired RSS sources + NewsAPI for coverage
+  /// of a pasted claim. Empty result means no trusted source we
+  /// check published it — never proof the claim is false.
+  Future<List<Article>> verifyClaim(String claim) async {
+    final trimmed = claim.trim();
+    if (trimmed.isEmpty) return const [];
+    final pool = <Article>[...relatedPool];
+    try {
+      pool.addAll(await _rssClient.fetchSection(RssFeeds.egypt));
+      pool.addAll(await _rssClient.fetchSection(RssFeeds.arabWorld));
+    } catch (_) {}
+    try {
+      final keywords = Corroboration.titleTokens(trimmed).take(6).join(' ');
+      if (keywords.isNotEmpty) {
+        pool.addAll(
+          await _apiClient.search(keywords, language: 'ar'),
+        );
+      }
+    } catch (_) {}
+    final annotated = _annotate(pool);
+    return Corroboration.matchClaim(trimmed, annotated);
+  }
+
+  /// Archive search over what this device has actually loaded:
+  /// current feeds, saved articles, reading history, cached feeds.
+  List<Article> archiveSearch(String query) {
+    final trimmed = query.trim();
+    if (trimmed.isEmpty) return const [];
+    final pool = <Article>[...relatedPool];
+    for (final key in [
+      FeedCacheKeys.egypt('all'),
+      FeedCacheKeys.arabWorld,
+      FeedCacheKeys.world,
+    ]) {
+      final snapshot = CachedFeed.decode(CacheHelper.getString(key: key));
+      if (snapshot != null) pool.addAll(snapshot.articles);
+    }
+    final seen = <String>{};
+    final results = pool.where((article) {
+      if (!seen.add(article.bookmarkKey)) return false;
+      final haystack = '${article.title ?? ''} ${article.description ?? ''} '
+          '${article.source?.name ?? ''}';
+      return haystack.contains(trimmed);
+    }).toList()
+      ..sort(
+        (a, b) => (b.publishedAt ?? DateTime(0))
+            .compareTo(a.publishedAt ?? DateTime(0)),
+      );
+    return results;
+  }
+
+  List<Article> get morningDigest => MorningDigest.pick(
+        _annotate(relatedPool),
+        now: DateTime.now(),
+      );
+
+  /// Once-a-morning local digest notification (07:00-11:00, quiet
+  /// hours respected, generated on-device from loaded sources).
+  Future<void> maybeNotifyMorningDigest() async {
+    final now = DateTime.now();
+    final should = MorningDigest.shouldNotify(
+      now: now,
+      lastDigestDate: CacheHelper.getString(key: lastDigestDateKey),
+      enabled: notificationPreferences.breaking,
+      isQuiet: notificationPreferences.isQuietAt(now),
+    );
+    if (!should) return;
+    final digest = morningDigest;
+    if (digest.isEmpty) return;
+    await CacheHelper.putString(
+      key: lastDigestDateKey,
+      value: MorningDigest.dateKey(now),
+    );
+    await _notificationService.showHeadline(
+      category: NotificationCategory.breaking,
+      article: digest.first,
+    );
   }
 
   /// Legacy entry point kept compatible: `fromShared` seeds the

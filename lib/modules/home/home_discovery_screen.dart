@@ -1,5 +1,7 @@
+import 'package:breaking_news/core/trust/corroboration.dart';
 import 'package:breaking_news/modules/interests/interests_screen.dart';
 import 'package:breaking_news/modules/notifications/notifications_screen.dart';
+import 'package:breaking_news/modules/trust/trust_screens.dart';
 import 'package:breaking_news/shared/components/widgets.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/models/article.dart';
@@ -7,6 +9,7 @@ import 'package:breaking_news/shared/network/remote/news_queries.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_colors.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 
 /// Dlwaqti home discovery screen with greeting + wordmark header, refresh
 /// and notifications buttons, breaking pulse bar, 66px story rings, hero
@@ -43,8 +46,8 @@ class HomeDiscoveryScreen extends StatelessWidget {
       };
 
   List<StoryRingItem> _buildStoryRings(BuildContext context) {
-    final items = <StoryRingItem>[
-      StoryRingItem(
+    final sectionRings = <NewsSection, StoryRingItem>{
+      NewsSection.egypt: StoryRingItem(
         id: 'section_egypt',
         emoji: '🇪🇬',
         label: 'مصر',
@@ -59,7 +62,7 @@ class HomeDiscoveryScreen extends StatelessWidget {
           }
         },
       ),
-      StoryRingItem(
+      NewsSection.arabWorld: StoryRingItem(
         id: 'section_arab_world',
         emoji: '🌍',
         label: 'العالم العربي',
@@ -74,13 +77,16 @@ class HomeDiscoveryScreen extends StatelessWidget {
           }
         },
       ),
-      StoryRingItem(
+      NewsSection.world: StoryRingItem(
         id: 'section_world',
         emoji: '🌐',
         label: 'العالم',
         isSelected: cubit.currentSection == NewsSection.world,
         onTap: () => cubit.selectSection(NewsSection.world),
       ),
+    };
+    final items = <StoryRingItem>[
+      for (final section in cubit.orderedSections) sectionRings[section]!,
     ];
 
     if (cubit.currentSection == NewsSection.egypt) {
@@ -132,6 +138,25 @@ class HomeDiscoveryScreen extends StatelessWidget {
       ),
     );
 
+    items.addAll([
+      StoryRingItem(
+        id: 'action_verify',
+        emoji: '🔎',
+        label: 'اتأكد بنفسك',
+        isSelected: false,
+        onTap: () {
+          Navigator.of(context).push(
+            MaterialPageRoute<void>(
+              builder: (_) => BlocProvider<NewsCubit>.value(
+                value: cubit,
+                child: const VerifyClaimScreen(),
+              ),
+            ),
+          );
+        },
+      ),
+    ]);
+
     items.add(
       StoryRingItem(
         id: 'action_search',
@@ -167,12 +192,14 @@ class HomeDiscoveryScreen extends StatelessWidget {
           ),
         ),
       ),
-      if (activeArticles.isNotEmpty)
+      // عاجل only for corroborated stories (or a single agency wire):
+      // single-source stories stay in the feed, honestly labeled.
+      if (Corroboration.pickBreaking(activeArticles) != null)
         SliverToBoxAdapter(
           child: Padding(
             padding: const EdgeInsets.fromLTRB(16, 4, 16, 14),
             child: BreakingPulseBar(
-              article: activeArticles.first,
+              article: Corroboration.pickBreaking(activeArticles)!,
               sectionLabel: _activeSectionLabel,
             ),
           ),
