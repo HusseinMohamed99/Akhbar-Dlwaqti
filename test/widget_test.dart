@@ -641,6 +641,12 @@ void main() {
       expect(find.textContaining('القاهرة 21°'), findsOneWidget);
       expect(find.textContaining('الدولار 54.24'), findsOneWidget);
       expect(find.textContaining('دهب عيار ٢١'), findsOneWidget);
+      // Every live number carries its source: USD and gold both Naharda.
+      expect(find.textContaining('Naharda'), findsNWidgets(2));
+      expect(
+        find.textContaining('محسوب عالميًا، من غير مصنعية • Naharda'),
+        findsOneWidget,
+      );
     });
   });
 

@@ -52,7 +52,7 @@ class LiveStrip extends StatelessWidget {
         context,
         icon: Icons.circle_rounded,
         title: 'دهب عيار ٢١: ${data.gold21EgpPerGram!.round()} جنيه/جرام',
-        subtitle: 'محسوب عالميًا، من غير مصنعية$staleLabel',
+        subtitle: 'محسوب عالميًا، من غير مصنعية • Naharda$staleLabel',
       ));
     }
     final next = data.nextMatch;
