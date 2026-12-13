@@ -335,6 +335,12 @@ class NewsCubit extends Cubit<NewsStates> {
       } catch (error) {
         apiError = error;
       }
+      if (category.key != 'all') {
+        fetched = fetched
+            .where((a) => CategoryRelevance.isRelevant(
+                category.key, a.title, a.description))
+            .toList();
+      }
       final rssArticles = await rssFuture;
       if (isClosed) return;
       if (fetched.isEmpty && rssArticles.isEmpty && apiError != null) {
@@ -377,13 +383,19 @@ class NewsCubit extends Cubit<NewsStates> {
     emit(NewsEgyptLoadingState());
     try {
       final nextPage = (_egyptPages[category.key] ?? 1) + 1;
-      final fetched = await _apiClient.getEverything(
+      var fetched = await _apiClient.getEverything(
         query: category.query,
         language: 'ar',
         sortBy: 'publishedAt',
         page: nextPage,
         pageSize: feedPageSize,
       );
+      if (category.key != 'all') {
+        fetched = fetched
+            .where((a) => CategoryRelevance.isRelevant(
+                category.key, a.title, a.description))
+            .toList();
+      }
       if (isClosed) return;
       _egyptPages[category.key] = nextPage;
       if (fetched.length < feedPageSize) {

@@ -114,3 +114,103 @@ class NewsQueries {
         .toList(growable: false);
   }
 }
+
+/// Client-side relevance guard for keyword category feeds.
+///
+/// NewsAPI `everything` matches the query anywhere in title/description/
+/// content, so a police story mentioning «مستشفى» (a suspect taken to
+/// hospital) leaked into the health feed. An article only stays in a
+/// category when its title/description actually carries a category
+/// keyword, and crime/police headlines are dropped unless a strong
+/// category term is in the title itself.
+class CategoryRelevance {
+  const CategoryRelevance._();
+
+  static const Map<String, List<String>> _include = {
+    'health': [
+      'صحة',
+      'مستشفى',
+      'مستشفيات',
+      'طبي',
+      'أطباء',
+      'طبيب',
+      'لقاح',
+      'فيروس',
+      'مرض',
+      'أمراض',
+      'علاج',
+      'دواء',
+      'أدوية',
+      'جراحة',
+      'عيادة',
+      'تمريض',
+      'إسعاف',
+      'سرطان',
+      'سكري',
+      'وباء',
+      'عدوى',
+      'تطعيم',
+      'صحي',
+      'العناية المركزة',
+      'غسيل الكلى',
+    ],
+    'sports': [
+      'رياضة',
+      'رياضي',
+      'الأهلي',
+      'الزمالك',
+      'الدوري',
+      'مباراة',
+      'كرة القدم',
+      'كرة',
+      'منتخب',
+      'لاعب',
+      'مدرب',
+      'بطولة',
+      'كأس',
+      'هدف',
+      'أهداف',
+      'ملعب',
+      'اتحاد الكرة',
+      'أولمبي',
+    ],
+  };
+
+  /// Strong terms that keep an article even beside an exclusion term.
+  /// «مستشفى» is deliberately absent: police stories mention it often.
+  static const Map<String, List<String>> _strongTitle = {
+    'health': ['وزارة الصحة', 'لقاح', 'فيروس', 'وباء', 'تطعيم', 'حملة صحية'],
+    'sports': ['الأهلي', 'الزمالك', 'مباراة', 'الدوري', 'منتخب'],
+  };
+
+  static const List<String> _excludeTitle = [
+    'شرطة',
+    'مباحث',
+    'القبض',
+    'ضبط',
+    'جريمة',
+    'قتل',
+    'سرقة',
+    'مخدرات',
+    'نيابة',
+    'محكمة',
+    'متهم',
+    'حبس',
+    'سجن',
+    'بلاغ',
+  ];
+
+  static bool isRelevant(
+      String categoryKey, String? title, String? description) {
+    final include = _include[categoryKey];
+    if (include == null) return true; // 'all' and unknown: no filtering.
+    final t = title ?? '';
+    final text = '$t ${description ?? ''}';
+    if (!include.any(text.contains)) return false;
+    if (_excludeTitle.any(t.contains)) {
+      final strong = _strongTitle[categoryKey] ?? const <String>[];
+      return strong.any(t.contains);
+    }
+    return true;
+  }
+}
