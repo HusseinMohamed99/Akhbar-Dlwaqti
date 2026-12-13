@@ -1,3 +1,4 @@
+import 'package:breaking_news/shared/models/article.dart';
 import 'package:breaking_news/shared/network/remote/news_queries.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -158,11 +159,88 @@ void main() {
       }
     });
 
+    test('2.5.6: gold-mining headline excluded from sports', () {
+      expect(
+        CategoryRelevance.isRelevant(
+          'sports',
+          'الذهب و"الدهابة" والعرجاني: كيف تسعى مصر لتنظيم التنقيب '
+              'الأهلي عن الذهب؟',
+          'تنظيم التنقيب الأهلي عن الذهب في مصر',
+        ),
+        isFalse,
+      );
+    });
+
+    test('2.5.6: category term must be in title, not only description', () {
+      expect(
+        CategoryRelevance.isRelevant(
+          'sports',
+          'قرارات جديدة بشأن تنظيم الأسواق المصرية',
+          'تحدث التقرير عن كرة القدم والدوري المصري',
+        ),
+        isFalse,
+      );
+      expect(
+        CategoryRelevance.isRelevant(
+          'health',
+          'قرارات جديدة بشأن تنظيم الأسواق المصرية',
+          'تحدث التقرير عن وزارة الصحة والمستشفيات',
+        ),
+        isFalse,
+      );
+    });
+
     test('all category is never filtered', () {
       expect(
         CategoryRelevance.isRelevant('all', 'أي عنوان', 'أي وصف'),
         isTrue,
       );
+    });
+  });
+
+  group('CategoryFeedPolicy (2.5.6 sports freshness)', () {
+    final now = DateTime.utc(2026, 12, 13, 20);
+
+    Article item(String title, Duration age) => Article(
+          title: title,
+          publishedAt: now.subtract(age),
+        );
+
+    test('fresh section items top the feed, newest first', () {
+      final pool = [
+        item('مباشر.. مباراة مصر ضد اليونان', const Duration(days: 24)),
+        item('الأهلي يكشف موقفه من ضم إبراهيم عادل', const Duration(hours: 1)),
+        item('لجنة الحكام تغلق ملف الاستعانة بعمر أرتان فى الدوري',
+            const Duration(minutes: 30)),
+        for (var i = 0; i < 10; i++)
+          item('خبر رياضي حديث $i', Duration(hours: 2 + i)),
+      ];
+      final result = CategoryFeedPolicy.apply(pool, now: now);
+      expect(result.first.title, contains('لجنة الحكام'));
+      expect(result[1].title, contains('الأهلي يكشف'));
+      // >=10 fresh items exist, so the 24-day-old «مباشر» is dropped.
+      expect(result.any((a) => a.title!.contains('مباشر')), isFalse);
+      expect(result.length, 12);
+    });
+
+    test('stale items kept to fill when fewer than 10 fresh', () {
+      final pool = [
+        item('خبر قديم', const Duration(days: 27)),
+        item('خبر حديث', const Duration(hours: 3)),
+        item('خبر أقدم', const Duration(days: 18)),
+      ];
+      final result = CategoryFeedPolicy.apply(pool, now: now);
+      expect(result.map((a) => a.title), ['خبر حديث', 'خبر أقدم', 'خبر قديم']);
+    });
+
+    test('undated items sort last and drop when 10+ fresh exist', () {
+      final pool = [
+        const Article(title: 'من غير تاريخ'),
+        for (var i = 0; i < 10; i++) item('حديث $i', Duration(hours: i + 1)),
+      ];
+      final result = CategoryFeedPolicy.apply(pool, now: now);
+      expect(result.length, 10);
+      expect(result.any((a) => a.title == 'من غير تاريخ'), isFalse);
     });
   });
 }

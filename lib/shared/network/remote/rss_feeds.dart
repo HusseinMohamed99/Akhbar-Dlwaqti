@@ -345,8 +345,8 @@ class RssFeedClient {
       : _dio = dio ??
             Dio(
               BaseOptions(
-                connectTimeout: const Duration(seconds: 12),
-                receiveTimeout: const Duration(seconds: 15),
+                connectTimeout: const Duration(seconds: 15),
+                receiveTimeout: const Duration(seconds: 30),
                 responseType: ResponseType.plain,
                 headers: const {
                   'User-Agent': 'DlwaqtiNews/2.4 (RSS reader)',
@@ -374,14 +374,21 @@ class RssFeedClient {
 
   /// All feeds for a section merged; failures are skipped silently
   /// (the caller falls back to NewsAPI / cache and labels honestly).
+  /// Each feed gets one retry: اليوم السابع can take ~30s cold, and a
+  /// single timed-out sports fetch in 2.5.5 left the chip with only
+  /// weeks-old NewsAPI items while health (already warm) passed.
   Future<List<Article>> fetchSection(List<RssFeedDefinition> feeds) async {
     final results = await Future.wait(
       feeds.map((feed) async {
-        try {
-          return await fetchFeed(feed);
-        } catch (_) {
-          return <Article>[];
+        for (var attempt = 0; attempt < 2; attempt++) {
+          try {
+            final articles = await fetchFeed(feed);
+            if (articles.isNotEmpty) return articles;
+          } catch (_) {
+            // fall through to the single retry
+          }
         }
+        return <Article>[];
       }),
     );
     return results.expand((list) => list).toList();
