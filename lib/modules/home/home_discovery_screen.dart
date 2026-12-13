@@ -2,6 +2,7 @@ import 'package:breaking_news/core/trust/corroboration.dart';
 import 'package:breaking_news/modules/interests/interests_screen.dart';
 import 'package:breaking_news/modules/notifications/notifications_screen.dart';
 import 'package:breaking_news/modules/trust/trust_screens.dart';
+import 'package:breaking_news/shared/components/live_strip.dart';
 import 'package:breaking_news/shared/components/widgets.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/models/article.dart';
@@ -192,6 +193,15 @@ class HomeDiscoveryScreen extends StatelessWidget {
           ),
         ),
       ),
+      // Live strip: Cairo weather, USD/EGP, gold 21k, league matches.
+      // Shrinks to nothing when no data, so no blank gap on failure.
+      if (cubit.liveSnapshot != null && !cubit.liveSnapshot!.isEmpty)
+        SliverToBoxAdapter(
+          child: Padding(
+            padding: const EdgeInsets.only(bottom: 12),
+            child: LiveStrip(snapshot: cubit.liveSnapshot),
+          ),
+        ),
       // عاجل only for corroborated stories (or a single agency wire):
       // single-source stories stay in the feed, honestly labeled.
       if (Corroboration.pickBreaking(activeArticles) != null)
