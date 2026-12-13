@@ -55,8 +55,7 @@ void main() {
       );
     });
 
-    test('fire investigation headlines excluded from health (2.5.3 leak)',
-        () {
+    test('fire investigation headlines excluded from health (2.5.3 leak)', () {
       expect(
         CategoryRelevance.isRelevant(
           'health',
