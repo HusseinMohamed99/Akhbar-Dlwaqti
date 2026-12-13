@@ -81,7 +81,34 @@ class RssFeeds {
     ),
   ];
 
-  static const List<RssFeedDefinition> all = [...egypt, ...arabWorld];
+  /// Section feeds verified live 2026-12-13 (20 fresh items each, same
+  /// day): اليوم السابع «صحة وطب» (SectionID=245) and «أخبار الرياضة»
+  /// (SectionID=298). They feed the صحة/رياضة chips directly — NewsAPI
+  /// keyword search alone starved صحة to 2 week-old headlines (2.5.4).
+  static const List<RssFeedDefinition> health = [
+    RssFeedDefinition(
+      id: 'youm7-health',
+      sourceName: 'اليوم السابع',
+      url: 'https://www.youm7.com/rss/SectionRss?SectionID=245',
+      section: 'egypt',
+    ),
+  ];
+
+  static const List<RssFeedDefinition> sports = [
+    RssFeedDefinition(
+      id: 'youm7-sports',
+      sourceName: 'اليوم السابع',
+      url: 'https://www.youm7.com/rss/SectionRss?SectionID=298',
+      section: 'egypt',
+    ),
+  ];
+
+  static const List<RssFeedDefinition> all = [
+    ...egypt,
+    ...arabWorld,
+    ...health,
+    ...sports,
+  ];
 
   static RssFeedDefinition? bySourceInfoId(String id) {
     for (final feed in all) {
