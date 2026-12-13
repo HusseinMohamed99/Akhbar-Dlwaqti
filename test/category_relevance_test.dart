@@ -171,8 +171,7 @@ void main() {
       );
     });
 
-    test('2.5.6: category term must be in title, not only description',
-        () {
+    test('2.5.6: category term must be in title, not only description', () {
       expect(
         CategoryRelevance.isRelevant(
           'sports',
@@ -210,8 +209,7 @@ void main() {
     test('fresh section items top the feed, newest first', () {
       final pool = [
         item('مباشر.. مباراة مصر ضد اليونان', const Duration(days: 24)),
-        item('الأهلي يكشف موقفه من ضم إبراهيم عادل',
-            const Duration(hours: 1)),
+        item('الأهلي يكشف موقفه من ضم إبراهيم عادل', const Duration(hours: 1)),
         item('لجنة الحكام تغلق ملف الاستعانة بعمر أرتان فى الدوري',
             const Duration(minutes: 30)),
         for (var i = 0; i < 10; i++)
@@ -232,15 +230,13 @@ void main() {
         item('خبر أقدم', const Duration(days: 18)),
       ];
       final result = CategoryFeedPolicy.apply(pool, now: now);
-      expect(result.map((a) => a.title),
-          ['خبر حديث', 'خبر أقدم', 'خبر قديم']);
+      expect(result.map((a) => a.title), ['خبر حديث', 'خبر أقدم', 'خبر قديم']);
     });
 
     test('undated items sort last and drop when 10+ fresh exist', () {
       final pool = [
         const Article(title: 'من غير تاريخ'),
-        for (var i = 0; i < 10; i++)
-          item('حديث $i', Duration(hours: i + 1)),
+        for (var i = 0; i < 10; i++) item('حديث $i', Duration(hours: i + 1)),
       ];
       final result = CategoryFeedPolicy.apply(pool, now: now);
       expect(result.length, 10);

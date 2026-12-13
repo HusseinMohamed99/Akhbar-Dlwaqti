@@ -300,7 +300,6 @@ class CategoryRelevance {
   }
 }
 
-
 /// Freshness policy for the صحة/رياضة category chips (2.5.6).
 ///
 /// The merged pool (section RSS + NewsAPI supplement) is sorted newest
