@@ -18,8 +18,16 @@ class LiveStrip extends StatelessWidget {
     final data = snapshot;
     if (data == null || data.isEmpty) return const SizedBox.shrink();
     final updated = formatArabicTimeAgo(data.fetchedAt);
-    final staleLabel =
-        data.fromCache && updated.isNotEmpty ? ' • آخر تحديث $updated' : '';
+    // Fresh and cached values both carry their update time; cached data
+    // is labeled «آخر تحديث», fresh data shows when it was fetched
+    // («الآن» right after loading).
+    final staleLabel = updated.isEmpty
+        ? ''
+        : data.fromCache
+            ? ' • آخر تحديث $updated'
+            : updated == 'الآن'
+                ? ' • اتحدث الآن'
+                : ' • اتحدث $updated';
 
     final chips = <Widget>[];
     if (data.temperatureC != null) {
@@ -53,7 +61,7 @@ class LiveStrip extends StatelessWidget {
         context,
         icon: Icons.sports_soccer_rounded,
         title: '${next.homeTeam} × ${next.awayTeam}',
-        subtitle: 'المباراة الجاية في الدوري • TheSportsDB',
+        subtitle: 'المباراة الجاية في الدوري • TheSportsDB$staleLabel',
       ));
     }
     final last = data.lastMatch;
@@ -63,7 +71,7 @@ class LiveStrip extends StatelessWidget {
         icon: Icons.emoji_events_rounded,
         title:
             '${last.homeTeam} ${last.homeScore} - ${last.awayScore} ${last.awayTeam}',
-        subtitle: 'آخر نتيجة في الدوري • TheSportsDB',
+        subtitle: 'آخر نتيجة في الدوري • TheSportsDB$staleLabel',
       ));
     }
     if (chips.isEmpty) return const SizedBox.shrink();

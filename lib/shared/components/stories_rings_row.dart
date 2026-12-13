@@ -68,14 +68,17 @@ class _StoryRingTile extends StatelessWidget {
           )
         : BoxDecoration(
             shape: BoxShape.circle,
-            border: Border.all(color: palette.border, width: 1.5),
+            border: Border.all(
+              color: palette.primary.withValues(alpha: 0.45),
+              width: 2,
+            ),
           );
 
     return GestureDetector(
       onTap: item.onTap,
       behavior: HitTestBehavior.opaque,
       child: Opacity(
-        opacity: selected ? 1.0 : 0.6,
+        opacity: selected ? 1.0 : 0.88,
         child: SizedBox(
           width: 72,
           child: Column(
@@ -105,7 +108,9 @@ class _StoryRingTile extends StatelessWidget {
                               ],
                             )
                           : null,
-                      color: selected ? null : palette.card,
+                      color: selected
+                          ? null
+                          : palette.primary.withValues(alpha: 0.08),
                     ),
                     alignment: Alignment.center,
                     child: Text(
@@ -123,7 +128,8 @@ class _StoryRingTile extends StatelessWidget {
                 textAlign: TextAlign.center,
                 style: (selected
                         ? DlwaqtiTextStyles.boldLabel(color: palette.ink)
-                        : DlwaqtiTextStyles.meta(color: palette.muted))
+                        : DlwaqtiTextStyles.meta(
+                            color: palette.ink.withValues(alpha: 0.75)))
                     .copyWith(fontSize: 12),
               ),
             ],
