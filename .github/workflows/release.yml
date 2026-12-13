@@ -20,6 +20,13 @@ jobs:
       - name: Check out repository
         uses: actions/checkout@v4
 
+      - name: Read version from pubspec
+        id: version
+        run: |
+          VERSION=$(grep '^version:' pubspec.yaml | awk '{print $2}' | cut -d+ -f1)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Releasing v$VERSION"
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -50,30 +57,30 @@ jobs:
             exit 1
           fi
           flutter build apk --release --dart-define=NEWS_API_KEY="$NEWS_API_KEY"
-          cp build/app/outputs/flutter-apk/app-release.apk dlwaqti-news-2.3.0.apk
-          ls -l dlwaqti-news-2.3.0.apk
-          sha256sum dlwaqti-news-2.3.0.apk
+          cp build/app/outputs/flutter-apk/app-release.apk "dlwaqti-news-${{ steps.version.outputs.version }}.apk"
+          ls -l "dlwaqti-news-${{ steps.version.outputs.version }}.apk"
+          sha256sum "dlwaqti-news-${{ steps.version.outputs.version }}.apk"
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: v2.3.0
-          name: أخبار دلوقتي v2.3.0
-          files: dlwaqti-news-2.3.0.apk
+          tag_name: v${{ steps.version.outputs.version }}
+          name: أخبار دلوقتي v${{ steps.version.outputs.version }}
+          files: dlwaqti-news-${{ steps.version.outputs.version }}.apk
           body: |
-            ## إيه الجديد في 2.3.0
+            ## إيه الجديد في 2.5.0
 
-            - **اهتماماتي ⭐:** تابع مواضيع جاهزة (الأهلي، الزمالك، الدهب، الطقس) أو كلماتك الخاصة، وآخر أخبارها تتجمع في فيد شخصي واحد.
-            - **شاشة إعدادات كاملة:** مظهر حسب الجهاز/فاتح/غامق، حجم خط المقال، إدارة بياناتك على الجهاز، مشاركة التطبيق.
-            - **فيد أذكى:** «حمّل أخبار أقدم» في مصر والعالم العربي، وإزالة العناوين المكررة.
-            - **المقال أكمل:** «اقرأ كمان» بمقالات ذات صلة، نسخ رابط المقال، ونص قابل للتحديد.
-            - **إحصائيات قراءتك** الحقيقية من سجلك المحلي، **ساعات هدوء للإشعارات** (11 بالليل – 7 الصبح)، و**تصدير المحفوظات**.
-            - ويشمل كمان فيتشرز 2.2.0: إشعارات محلية حقيقية بصندوق وارد وإعدادات، Shimmer مطابق لكل شاشة، سجل قراءة، كاش أوفلاين، وترتيب بحث ومحفوظات.
+            - **مصادر مباشرة رسمية:** أخبار مصر من خلاصات المصري اليوم واليوم السابع، والوطن العربي من سكاي نيوز عربية والجزيرة نت وبي بي سي عربي.
+            - **طبقة ثقة:** كل خبر بيبان مصدره ونوعه ووقته، و«أكدته N مصادر» أو «مصدر واحد — لسه مش مؤكد»، وشريط «عاجل» للأخبار المؤكدة بس.
+            - **اتأكد بنفسك 🔎:** الصق أي خبر من السوشيال ميديا وهنشوف مصادرنا نشرته ولا لا.
+            - **شريط حي:** طقس القاهرة والدولار والدهب عيار ٢١ ومباريات الدوري المصري، كل رقم بمصدره ووقت تحديثه.
+            - **صباحك في دقيقة** و**بحث في الأرشيف** وكتم مصادر وكلمات وترتيب الأقسام.
+            - صفحة **مصادرنا** و**سياسة خصوصية** منشورة بحدود التأكيد بصراحة.
 
             ## بكل وضوح
 
             - التطبيق لسه مش على Google Play أو App Store، والتنزيل من هنا مباشرة (APK للأندرويد 7.0 فأحدث).
-            - ملف الـ APK موقّع بمفتاح debug (مش توقيع متجر رسمي) — نفس أسلوب الإصدار السابق.
-            - مفتاح خدمة الأخبار مدمج في النسخة عشان تشتغل على طول، وقابل للإلغاء أو التبديل أي وقت لو أُسيء استخدامه.
+            - ملف الـ APK موقّع بمفتاح debug (مش توقيع متجر رسمي).
+            - التأكيد بيتحسب على جهازك من العناوين المحمّلة من مصادرنا، وهو مؤشر قوة مش ضمان مطلق.
+            - سعر الدهب محسوب من السعر العالمي × سعر الصرف، فممكن يختلف عن سعر المحلات بالمصنعية.
             - الإشعارات محلية على الجهاز، مفيش إشعارات سيرفر في الخلفية.
----
