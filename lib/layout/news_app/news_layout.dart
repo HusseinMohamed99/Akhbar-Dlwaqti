@@ -2,6 +2,7 @@ import 'package:breaking_news/modules/home/home_discovery_screen.dart';
 import 'package:breaking_news/modules/saved/saved_screen.dart';
 import 'package:breaking_news/modules/search/search_screen.dart';
 import 'package:breaking_news/modules/settings/settings_screen.dart';
+import 'package:breaking_news/shared/components/dlwaqti_icon.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/cubit/states.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_colors.dart';
@@ -95,7 +96,13 @@ class _FloatingNavPill extends StatelessWidget {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Icon(item.icon, size: 22, color: itemColor),
+                    if (active)
+                      DlwaqtiIconBadge(icon: item.icon, size: 30)
+                    else
+                      SizedBox(
+                        height: 30,
+                        child: Icon(item.icon, size: 22, color: itemColor),
+                      ),
                     const SizedBox(height: 2),
                     Text(
                       item.label,

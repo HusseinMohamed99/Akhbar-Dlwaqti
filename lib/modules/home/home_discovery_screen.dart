@@ -371,7 +371,7 @@ class _CircularHeaderButton extends StatelessWidget {
         decoration: BoxDecoration(
           color: palette.card,
           shape: BoxShape.circle,
-          border: Border.all(color: palette.border, width: 1.5),
+          border: Border.all(color: palette.amber, width: 2),
           boxShadow: palette.softShadow,
         ),
         clipBehavior: Clip.antiAlias,

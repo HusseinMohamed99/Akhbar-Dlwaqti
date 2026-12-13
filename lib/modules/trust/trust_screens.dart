@@ -1,4 +1,5 @@
 import 'package:breaking_news/core/trust/source_trust.dart';
+import 'package:breaking_news/shared/components/dlwaqti_icon.dart';
 import 'package:breaking_news/shared/components/launcher.dart';
 import 'package:breaking_news/shared/components/news_card.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
@@ -168,7 +169,19 @@ class _VerdictCard extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Icon(icon, color: color, size: 28),
+          if (icon == Icons.verified_rounded)
+            const DlwaqtiSeal(size: 40)
+          else
+            DlwaqtiIconBadge(
+              icon: icon,
+              size: 40,
+              gradient: LinearGradient(
+                begin: AlignmentDirectional.topStart,
+                end: AlignmentDirectional.bottomEnd,
+                colors: [color, palette.amber],
+                stops: const [0.25, 1.15],
+              ),
+            ),
           const SizedBox(width: 12),
           Expanded(
             child: Column(

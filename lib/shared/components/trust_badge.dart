@@ -1,4 +1,5 @@
 import 'package:breaking_news/core/trust/source_trust.dart';
+import 'package:breaking_news/shared/components/dlwaqti_icon.dart';
 import 'package:breaking_news/shared/components/launcher.dart';
 import 'package:breaking_news/shared/models/article.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_colors.dart';
@@ -32,6 +33,7 @@ class TrustBadge extends StatelessWidget {
           icon: corroborated
               ? Icons.verified_rounded
               : Icons.hourglass_top_rounded,
+          seal: corroborated,
           text: label,
           color: color,
           onTap: corroborated && article.corroboratingSources.isNotEmpty
@@ -55,6 +57,7 @@ class TrustBadge extends StatelessWidget {
     required String text,
     required Color color,
     VoidCallback? onTap,
+    bool seal = false,
   }) {
     final palette = DlwaqtiColors.of(context);
     final chip = Container(
@@ -67,7 +70,10 @@ class TrustBadge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 13, color: color),
+          if (seal)
+            const DlwaqtiSeal(size: 16)
+          else
+            Icon(icon, size: 13, color: color),
           const SizedBox(width: 4),
           Text(
             text,
@@ -118,7 +124,7 @@ class TrustBadge extends StatelessWidget {
               const SizedBox(height: 12),
               ListTile(
                 contentPadding: EdgeInsets.zero,
-                leading: Icon(Icons.verified_rounded, color: palette.primary),
+                leading: const DlwaqtiSeal(size: 26),
                 title: Text(article.source?.name ?? ''),
                 subtitle: Text(
                   article.title ?? '',
@@ -131,7 +137,7 @@ class TrustBadge extends StatelessWidget {
               for (final other in article.corroboratingSources)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(Icons.verified_rounded, color: palette.primary),
+                  leading: const DlwaqtiSeal(size: 26),
                   title: Text(other.name),
                   subtitle: Text(
                     other.title,
