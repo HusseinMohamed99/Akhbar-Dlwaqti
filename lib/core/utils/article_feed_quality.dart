@@ -74,3 +74,18 @@ List<Article> relatedArticles(
 
   return <Article>[...sameSource, ...others].take(limit).toList();
 }
+
+/// Merges article lists from several sources (RSS feeds + NewsAPI),
+/// dedupes, and sorts newest first. Undated articles go last.
+List<Article> mergeAndSortArticles(List<List<Article>> lists) {
+  final merged = dedupeArticles(lists.expand((list) => list).toList());
+  merged.sort((a, b) {
+    final aDate = a.publishedAt;
+    final bDate = b.publishedAt;
+    if (aDate == null && bDate == null) return 0;
+    if (aDate == null) return 1;
+    if (bDate == null) return -1;
+    return bDate.compareTo(aDate);
+  });
+  return merged;
+}

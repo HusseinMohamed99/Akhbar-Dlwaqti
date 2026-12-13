@@ -5,6 +5,7 @@ import 'package:breaking_news/shared/components/article_date.dart';
 import 'package:breaking_news/shared/components/article_image.dart';
 import 'package:breaking_news/shared/components/launcher.dart';
 import 'package:breaking_news/shared/components/source_avatar.dart';
+import 'package:breaking_news/shared/components/trust_badge.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/cubit/states.dart';
 import 'package:breaking_news/shared/models/article.dart';
@@ -272,6 +273,8 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                           ),
                         ],
                       ),
+                      const SizedBox(height: 12),
+                      TrustBadge(article: article),
                       if (descriptionText.isNotEmpty) ...[
                         const SizedBox(height: 20),
                         _SummaryBox(
@@ -312,7 +315,9 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
                                 Icons.open_in_new_rounded,
                                 size: 18,
                               ),
-                              label: const Text('قراءة المقال كاملاً'),
+                              label: Text(showContent
+                                  ? 'الخبر من المصدر الأصلي'
+                                  : 'اقرأ الخبر كاملًا من المصدر'),
                             ),
                           if (cubit != null)
                             BlocBuilder<NewsCubit, NewsStates>(

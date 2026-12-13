@@ -1,6 +1,7 @@
 import 'package:breaking_news/core/preferences/app_theme_preference.dart';
 import 'package:breaking_news/core/utils/article_sorting.dart';
 import 'package:breaking_news/modules/notifications/notifications_screen.dart';
+import 'package:breaking_news/modules/trust/trust_screens.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/cubit/states.dart';
 import 'package:breaking_news/shared/services/remote_config_service.dart';
@@ -129,6 +130,22 @@ class SettingsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 _SettingsCard(
+                  title: 'الثقة والمصادر',
+                  child: _SettingsTile(
+                    icon: Icons.newspaper_rounded,
+                    title: 'مصادرنا وإزاي بنأكد الخبر',
+                    subtitle: 'مين بنقرأ منه، وحدود التأكيد، وسياسة الخصوصية',
+                    onTap: () {
+                      Navigator.of(context).push(
+                        MaterialPageRoute<void>(
+                          builder: (_) => const OurSourcesScreen(),
+                        ),
+                      );
+                    },
+                  ),
+                ),
+                const SizedBox(height: 14),
+                _SettingsCard(
                   title: 'بياناتك على الجهاز',
                   child: Column(
                     children: [
@@ -214,10 +231,11 @@ class SettingsScreen extends StatelessWidget {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        'أخبار مصر بنجمّعها بالبحث بالكلمات المفتاحية من '
-                        'مصادر عربية، وقسم العالم بالإنجليزية من مصادر '
-                        'عالمية. النص الكامل لأي مقال دايمًا عند المصدر '
-                        'الأصلي.',
+                        'أخبار مصر والوطن العربي بتيجي مباشرة من '
+                        'خلاصات رسمية لمصادر عربية، وكل خبر بيبان '
+                        'مصدره وعدد المصادر اللي أكدته. قسم العالم '
+                        'بالإنجليزية من مصادر عالمية، والنص الكامل '
+                        'لأي مقال دايمًا عند المصدر الأصلي.',
                         style: DlwaqtiTextStyles.body(color: palette.muted),
                       ),
                       const SizedBox(height: 14),

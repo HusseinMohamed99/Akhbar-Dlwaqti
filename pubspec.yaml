@@ -3,7 +3,7 @@ description: أخبار دلوقتي — تطبيق أخبار عربي يبدأ
 
 publish_to: 'none'
 
-version: 2.3.0+5
+version: 2.5.0+7
 
 environment:
   sdk: '>=3.0.5 <4.0.0'

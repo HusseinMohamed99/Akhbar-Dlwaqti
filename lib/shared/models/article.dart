@@ -26,6 +26,39 @@ class Source {
   }
 }
 
+/// Another outlet that published the same story (corroboration).
+class CorroboratingSource {
+  const CorroboratingSource({
+    required this.name,
+    required this.title,
+    this.url,
+    this.publishedAt,
+  });
+
+  factory CorroboratingSource.fromJson(Map<String, dynamic> json) {
+    return CorroboratingSource(
+      name: json['name'] as String? ?? '',
+      title: json['title'] as String? ?? '',
+      url: json['url'] as String?,
+      publishedAt: json['publishedAt'] is String
+          ? DateTime.tryParse(json['publishedAt'] as String)
+          : null,
+    );
+  }
+
+  final String name;
+  final String title;
+  final String? url;
+  final DateTime? publishedAt;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+        'name': name,
+        'title': title,
+        'url': url,
+        'publishedAt': publishedAt?.toIso8601String(),
+      };
+}
+
 class Article {
   const Article({
     this.source,
@@ -36,6 +69,8 @@ class Article {
     this.urlToImage,
     this.publishedAt,
     this.content,
+    this.corroborationCount = 1,
+    this.corroboratingSources = const [],
   });
 
   factory Article.fromJson(Map<String, dynamic> json) {
@@ -55,6 +90,16 @@ class Article {
           ? DateTime.tryParse(json['publishedAt'] as String)
           : null,
       content: json['content'] as String?,
+      corroborationCount: (json['corroborationCount'] as num?)?.toInt() ?? 1,
+      corroboratingSources: (json['corroboratingSources'] as List?)
+              ?.whereType<Map>()
+              .map(
+                (entry) => CorroboratingSource.fromJson(
+                  Map<String, dynamic>.from(entry),
+                ),
+              )
+              .toList() ??
+          const [],
     );
   }
 
@@ -66,6 +111,32 @@ class Article {
   final String? urlToImage;
   final DateTime? publishedAt;
   final String? content;
+
+  /// How many distinct outlets published this story (1 = single
+  /// source, still unconfirmed). Computed on-device from loaded
+  /// feeds; see Corroboration.annotate.
+  final int corroborationCount;
+  final List<CorroboratingSource> corroboratingSources;
+
+  bool get isCorroborated => corroborationCount >= 2;
+
+  Article copyWith({
+    int? corroborationCount,
+    List<CorroboratingSource>? corroboratingSources,
+  }) {
+    return Article(
+      source: source,
+      author: author,
+      title: title,
+      description: description,
+      url: url,
+      urlToImage: urlToImage,
+      publishedAt: publishedAt,
+      content: content,
+      corroborationCount: corroborationCount ?? this.corroborationCount,
+      corroboratingSources: corroboratingSources ?? this.corroboratingSources,
+    );
+  }
 
   /// `true` only when [urlToImage] holds a value a network image widget can
   /// actually load. The API sometimes returns `null` or an empty string.
@@ -90,6 +161,9 @@ class Article {
       'urlToImage': urlToImage,
       'publishedAt': publishedAt?.toIso8601String(),
       'content': content,
+      'corroborationCount': corroborationCount,
+      'corroboratingSources':
+          corroboratingSources.map((s) => s.toJson()).toList(),
     };
   }
 }
