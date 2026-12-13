@@ -177,12 +177,28 @@ class CategoryRelevance {
   };
 
   /// Strong terms that keep an article even beside an exclusion term.
-  /// «مستشفى» is deliberately absent: police stories mention it often.
+  /// «مستشفى»/«مصابين»/«ضحايا» are deliberately absent: police and
+  /// disaster stories mention them often (2.5.3 fire-investigation leak).
   static const Map<String, List<String>> _strongTitle = {
-    'health': ['وزارة الصحة', 'لقاح', 'فيروس', 'وباء', 'تطعيم', 'حملة صحية'],
+    'health': [
+      'وزارة الصحة',
+      'لقاح',
+      'فيروس',
+      'وباء',
+      'تطعيم',
+      'حملة صحية',
+      'علاج',
+      'دواء',
+      'عملية جراحية',
+      'سرطان',
+      'سكري',
+      'ضغط الدم',
+    ],
     'sports': ['الأهلي', 'الزمالك', 'مباراة', 'الدوري', 'منتخب'],
   };
 
+  /// Crime/disaster/investigation title terms: excluded from category
+  /// feeds unless a strong category term is in the title itself.
   static const List<String> _excludeTitle = [
     'شرطة',
     'مباحث',
@@ -198,6 +214,22 @@ class CategoryRelevance {
     'حبس',
     'سجن',
     'بلاغ',
+    'حريق',
+    'كارثة',
+    'تحقيق',
+    'جثة',
+    'جثث',
+    'ضحايا',
+    'حادث',
+    'انفجار',
+    'انهيار',
+    'غرق',
+    'مصرع',
+    'قتلى',
+    'مصابين',
+    'إصابات',
+    'تصادم',
+    'انقلاب',
   ];
 
   static bool isRelevant(
