@@ -114,6 +114,50 @@ void main() {
       );
     });
 
+    test('2.5.5: broadened health include terms pass', () {
+      for (final title in [
+        'هيئة الدواء تعلن توافر أدوية جديدة بالصيدليات',
+        'التأمين الصحي يفتح باب التسجيل للمواطنين',
+        'خبراء تغذية يحذرون من الإفراط في السكر',
+        'الصحة العالمية تحذر من موجة إنفلونزا جديدة',
+        'دراسة: قلة النوم ترفع خطر أمراض القلب',
+      ]) {
+        expect(
+          CategoryRelevance.isRelevant('health', title, ''),
+          isTrue,
+          reason: title,
+        );
+      }
+    });
+
+    test('2.5.5: section feed bypasses include, never exclusion', () {
+      // Genuine section headline with no include keyword passes only
+      // as a section-feed item.
+      expect(
+        CategoryRelevance.isRelevant(
+          'health',
+          'تنميل اليدين مش مجرد وضعية نوم خاطئة.. 7 أسباب تستدعى الانتباه؟',
+          '',
+          sectionFeed: true,
+        ),
+        isTrue,
+      );
+      // The الوراق fire headlines stay excluded even from a section feed.
+      for (final title in [
+        'مصر.. آخر تطورات التحقيق بكارثة حريق دائري الوراق في الجيزة '
+            'وعدد الجثث التي تم تحديد هويتها',
+        'مصر.. آخر تطورات حادث حريق دائري الوراق: تحديد هوية 27 جثة '
+            'من الضحايا',
+      ]) {
+        expect(
+          CategoryRelevance.isRelevant('health', title, 'مصابين بالمستشفى',
+              sectionFeed: true),
+          isFalse,
+          reason: title,
+        );
+      }
+    });
+
     test('all category is never filtered', () {
       expect(
         CategoryRelevance.isRelevant('all', 'أي عنوان', 'أي وصف'),

@@ -320,9 +320,12 @@ class NewsCubit extends Cubit<NewsStates> {
     emit(NewsEgyptLoadingState());
 
     try {
-      final rssFuture = category.key == 'all'
-          ? _rssClient.fetchSection(RssFeeds.egypt)
-          : Future<List<Article>>.value(<Article>[]);
+      final rssFuture = switch (category.key) {
+        'all' => _rssClient.fetchSection(RssFeeds.egypt),
+        'health' => _rssClient.fetchSection(RssFeeds.health),
+        'sports' => _rssClient.fetchSection(RssFeeds.sports),
+        _ => Future<List<Article>>.value(<Article>[]),
+      };
       List<Article> fetched = <Article>[];
       Object? apiError;
       try {
@@ -341,7 +344,19 @@ class NewsCubit extends Cubit<NewsStates> {
                 category.key, a.title, a.description))
             .toList();
       }
-      final rssArticles = await rssFuture;
+      var rssArticles = await rssFuture;
+      if (category.key != 'all') {
+        // Section-feed items bypass keyword-include, never the
+        // disaster/crime exclusion.
+        rssArticles = rssArticles
+            .where((a) => CategoryRelevance.isRelevant(
+                  category.key,
+                  a.title,
+                  a.description,
+                  sectionFeed: true,
+                ))
+            .toList();
+      }
       if (isClosed) return;
       if (fetched.isEmpty && rssArticles.isEmpty && apiError != null) {
         throw apiError;

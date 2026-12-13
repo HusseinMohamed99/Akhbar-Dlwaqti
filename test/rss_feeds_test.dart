@@ -166,6 +166,11 @@ void main() {
       expect(RssFeeds.bySourceInfoId('rss:skynewsarabia')?.sourceName,
           'سكاي نيوز عربية');
       expect(RssFeeds.bySourceInfoId('unknown'), isNull);
+      // 2.5.5: verified اليوم السابع section feeds for صحة/رياضة chips.
+      expect(RssFeeds.health.single.url, contains('SectionID=245'));
+      expect(RssFeeds.sports.single.url, contains('SectionID=298'));
+      expect(RssFeeds.bySourceInfoId('rss:youm7-health')?.sourceName,
+          'اليوم السابع');
     });
   });
 }

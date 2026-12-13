@@ -65,7 +65,8 @@ class NewsQueries {
     EgyptCategoryFilter(
       key: 'health',
       label: 'صحة',
-      query: 'مصر AND (صحة OR وزارة الصحة OR مستشفى)',
+      query: 'مصر AND (وزارة الصحة OR هيئة الدواء OR التأمين الصحي '
+          'OR لقاح OR أطباء OR مستشفيات OR صحة)',
       probedTotalResults: 25,
     ),
     EgyptCategoryFilter(
@@ -153,6 +154,35 @@ class CategoryRelevance {
       'صحي',
       'العناية المركزة',
       'غسيل الكلى',
+      'طب',
+      'مرضى',
+      'هيئة الدواء',
+      'التأمين الصحي',
+      'الصحة العالمية',
+      'منظمة الصحة',
+      'تغذية',
+      'إدمان',
+      'نفسية',
+      'القلب',
+      'الكلى',
+      'الكبد',
+      'حمل',
+      'ولادة',
+      'أسنان',
+      'بشرة',
+      'شعر',
+      'وزن',
+      'سمنة',
+      'ضغط',
+      'كولسترول',
+      'أنفلونزا',
+      'إنفلونزا',
+      'كورونا',
+      'حساسية',
+      'التهاب',
+      'ألم',
+      'صداع',
+      'نوم',
     ],
     'sports': [
       'رياضة',
@@ -232,13 +262,21 @@ class CategoryRelevance {
     'انقلاب',
   ];
 
+  /// [sectionFeed] items come from a verified category section feed
+  /// (e.g. اليوم السابع «صحة وطب»): they skip the keyword-include check
+  /// — many genuine health headlines carry no keyword («تنميل اليدين…»)
+  /// — but the disaster/crime exclusion still applies in full.
   static bool isRelevant(
-      String categoryKey, String? title, String? description) {
+    String categoryKey,
+    String? title,
+    String? description, {
+    bool sectionFeed = false,
+  }) {
     final include = _include[categoryKey];
     if (include == null) return true; // 'all' and unknown: no filtering.
     final t = title ?? '';
     final text = '$t ${description ?? ''}';
-    if (!include.any(text.contains)) return false;
+    if (!sectionFeed && !include.any(text.contains)) return false;
     if (_excludeTitle.any(t.contains)) {
       final strong = _strongTitle[categoryKey] ?? const <String>[];
       return strong.any(t.contains);
