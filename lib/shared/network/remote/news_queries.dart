@@ -1,3 +1,4 @@
+import 'package:breaking_news/shared/models/article.dart';
 import 'package:breaking_news/shared/models/source_info.dart';
 
 /// Home discovery sections for the Egyptian Arabic-first news experience.
@@ -262,6 +263,16 @@ class CategoryRelevance {
     'انقلاب',
   ];
 
+  /// Hard exclusions: dropped even beside a strong category term.
+  /// The BBC gold-mining headline «…تنظيم التنقيب الأهلي عن الذهب؟»
+  /// carries «الأهلي» (a sports strong term) with a mining meaning,
+  /// so the strong-term override must not rescue it (2.5.5 leak).
+  static const List<String> _hardExcludeTitle = [
+    'تنقيب',
+    'الدهابة',
+    'مناجم',
+  ];
+
   /// [sectionFeed] items come from a verified category section feed
   /// (e.g. اليوم السابع «صحة وطب»): they skip the keyword-include check
   /// — many genuine health headlines carry no keyword («تنميل اليدين…»)
@@ -275,12 +286,49 @@ class CategoryRelevance {
     final include = _include[categoryKey];
     if (include == null) return true; // 'all' and unknown: no filtering.
     final t = title ?? '';
-    final text = '$t ${description ?? ''}';
-    if (!sectionFeed && !include.any(text.contains)) return false;
+    if (_hardExcludeTitle.any(t.contains)) return false;
+    // NewsAPI matches the query anywhere in title/description/content,
+    // so a BBC gold-mining story whose body mentions football leaked
+    // into رياضة (2.5.5). Non-section items must carry a category term
+    // in the TITLE itself; description-only matches are dropped.
+    if (!sectionFeed && !include.any(t.contains)) return false;
     if (_excludeTitle.any(t.contains)) {
       final strong = _strongTitle[categoryKey] ?? const <String>[];
       return strong.any(t.contains);
     }
     return true;
+  }
+}
+
+
+/// Freshness policy for the صحة/رياضة category chips (2.5.6).
+///
+/// The merged pool (section RSS + NewsAPI supplement) is sorted newest
+/// first. When at least [minFresh] items are within [maxAge], anything
+/// older (or undated) is dropped, so weeks-old NewsAPI items — including
+/// stale «مباشر» live blogs — never pad the feed while fresh section
+/// items exist. With fewer fresh items, everything is kept (sorted) so
+/// the chip still fills honestly instead of going empty.
+class CategoryFeedPolicy {
+  const CategoryFeedPolicy._();
+
+  static const Duration maxAge = Duration(days: 7);
+  static const int minFresh = 10;
+
+  static List<Article> apply(List<Article> articles, {DateTime? now}) {
+    final sorted = List<Article>.from(articles)
+      ..sort((a, b) {
+        final aDate = a.publishedAt;
+        final bDate = b.publishedAt;
+        if (aDate == null && bDate == null) return 0;
+        if (aDate == null) return 1;
+        if (bDate == null) return -1;
+        return bDate.compareTo(aDate);
+      });
+    final cutoff = (now ?? DateTime.now()).subtract(maxAge);
+    bool isFresh(Article a) =>
+        a.publishedAt != null && !a.publishedAt!.isBefore(cutoff);
+    final fresh = sorted.where(isFresh).toList();
+    return fresh.length >= minFresh ? fresh : sorted;
   }
 }

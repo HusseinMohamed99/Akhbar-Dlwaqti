@@ -361,7 +361,12 @@ class NewsCubit extends Cubit<NewsStates> {
       if (fetched.isEmpty && rssArticles.isEmpty && apiError != null) {
         throw apiError;
       }
-      final articles = _annotate([...rssArticles, ...fetched]);
+      var articles = _annotate([...rssArticles, ...fetched]);
+      if (category.key != 'all') {
+        // صحة/رياضة: newest first; drop >7-day-old items when at
+        // least 10 fresher ones exist (2.5.6 stale «مباشر» fix).
+        articles = CategoryFeedPolicy.apply(articles);
+      }
       _egyptFeeds[category.key] = articles;
       _egyptPages[category.key] = 1;
       if (fetched.length >= feedPageSize) {
@@ -416,9 +421,13 @@ class NewsCubit extends Cubit<NewsStates> {
       if (fetched.length < feedPageSize) {
         _egyptHasMore.remove(category.key);
       }
-      _egyptFeeds[category.key] = _annotate(
+      var merged = _annotate(
         <Article>[...?_egyptFeeds[category.key], ...fetched],
       );
+      if (category.key != 'all') {
+        merged = CategoryFeedPolicy.apply(merged);
+      }
+      _egyptFeeds[category.key] = merged;
       isEgyptLoadingMore = false;
       emit(NewsEgyptSuccessState());
     } catch (_) {
