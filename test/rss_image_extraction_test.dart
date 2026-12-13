@@ -173,12 +173,12 @@ void main() {
 
   group('dedupe keeps the copy with an image', () {
     test('imageless first copy does not hide a duplicate photo', () {
-      final noImage = const Article(
+      const noImage = Article(
         source: Source(id: 'rss:almasryalyoum', name: 'المصري اليوم'),
         title: 'نفس الخبر',
         url: 'https://www.almasryalyoum.com/news/details/1',
       );
-      final withImage = const Article(
+      const withImage = Article(
         source: Source(id: 'rss:youm7-politics', name: 'اليوم السابع'),
         title: 'نفس الخبر',
         url: 'https://www.youm7.com/story/2026/12/13/x/1',
