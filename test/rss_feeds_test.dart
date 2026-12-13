@@ -168,7 +168,12 @@ void main() {
       expect(RssFeeds.bySourceInfoId('unknown'), isNull);
       // 2.5.5: verified اليوم السابع section feeds for صحة/رياضة chips.
       expect(RssFeeds.health.single.url, contains('SectionID=245'));
-      expect(RssFeeds.sports.single.url, contains('SectionID=298'));
+      expect(RssFeeds.sports.first.url, contains('SectionID=298'));
+      // 2.5.7: second independent sports source so one slow/blocked
+      // host cannot starve the رياضة chip again.
+      expect(RssFeeds.sports.length, 2);
+      expect(RssFeeds.sports.last.url,
+          'https://www.skynewsarabia.com/rss/sport.xml');
       expect(RssFeeds.bySourceInfoId('rss:youm7-health')?.sourceName,
           'اليوم السابع');
     });

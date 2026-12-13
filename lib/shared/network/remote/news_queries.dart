@@ -303,16 +303,16 @@ class CategoryRelevance {
 /// Freshness policy for the صحة/رياضة category chips (2.5.6).
 ///
 /// The merged pool (section RSS + NewsAPI supplement) is sorted newest
-/// first. When at least [minFresh] items are within [maxAge], anything
+/// first. Whenever at least one item is within [maxAge], anything
 /// older (or undated) is dropped, so weeks-old NewsAPI items — including
-/// stale «مباشر» live blogs — never pad the feed while fresh section
-/// items exist. With fewer fresh items, everything is kept (sorted) so
-/// the chip still fills honestly instead of going empty.
+/// stale «مباشر» live blogs — never pad the feed while any fresh item
+/// exists (2.5.6 kept them below 10 fresh and an 11-day-old headline
+/// surfaced third). Only an all-stale pool is kept whole (sorted), so
+/// the chip still shows something honest instead of going empty.
 class CategoryFeedPolicy {
   const CategoryFeedPolicy._();
 
   static const Duration maxAge = Duration(days: 7);
-  static const int minFresh = 10;
 
   static List<Article> apply(List<Article> articles, {DateTime? now}) {
     final sorted = List<Article>.from(articles)
@@ -328,6 +328,6 @@ class CategoryFeedPolicy {
     bool isFresh(Article a) =>
         a.publishedAt != null && !a.publishedAt!.isBefore(cutoff);
     final fresh = sorted.where(isFresh).toList();
-    return fresh.length >= minFresh ? fresh : sorted;
+    return fresh.isNotEmpty ? fresh : sorted;
   }
 }
