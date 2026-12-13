@@ -392,13 +392,20 @@ class RssFeedClient {
     final results = await Future.wait(
       feeds.map((feed) async {
         for (var attempt = 0; attempt < 3; attempt++) {
+          var slowHost = false;
           try {
             final articles = await fetchFeed(feed);
             if (articles.isNotEmpty) return articles;
+          } on DioException catch (error) {
+            slowHost = error.type == DioExceptionType.connectionTimeout ||
+                error.type == DioExceptionType.receiveTimeout ||
+                error.type == DioExceptionType.sendTimeout;
           } catch (_) {
             // fall through to the next retry
           }
-          if (attempt < 2) {
+          // Back off only for a slow host; other failures retry at
+          // once (also keeps widget tests free of pending timers).
+          if (slowHost && attempt < 2) {
             await Future<void>.delayed(Duration(seconds: 2 + attempt * 3));
           }
         }
