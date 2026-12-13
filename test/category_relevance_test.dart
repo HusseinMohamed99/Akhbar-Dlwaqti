@@ -55,6 +55,66 @@ void main() {
       );
     });
 
+    test('fire investigation headlines excluded from health (2.5.3 leak)',
+        () {
+      expect(
+        CategoryRelevance.isRelevant(
+          'health',
+          'مصر.. آخر تطورات التحقيق بكارثة حريق دائري الوراق في الجيزة '
+              'وعدد الجثث التي تم تحديد هويتها',
+          'نقل المصابين إلى مستشفى قريب وسيارات إسعاف في موقع الحريق',
+        ),
+        isFalse,
+      );
+      expect(
+        CategoryRelevance.isRelevant(
+          'health',
+          'مصر.. آخر تطورات حادث حريق دائري الوراق: تحديد هوية 27 جثة '
+              'من الضحايا',
+          'وصلت فرق الإسعاف ونقلت المصابين للمستشفيات',
+        ),
+        isFalse,
+      );
+    });
+
+    test('disaster terms with strong health title still pass', () {
+      expect(
+        CategoryRelevance.isRelevant(
+          'health',
+          'وزارة الصحة: علاج مصابين حريق الوراق في مستشفيات الجيزة',
+          'تتابع الوزارة حالة المصابين',
+        ),
+        isTrue,
+      );
+      expect(
+        CategoryRelevance.isRelevant(
+          'health',
+          'لقاح جديد يقلل إصابات فيروس الإنفلونزا هذا الشتاء',
+          'أعلنت وزارة الصحة توفره في العيادات',
+        ),
+        isTrue,
+      );
+    });
+
+    test('sports unchanged: disaster headline excluded, match passes', () {
+      expect(
+        CategoryRelevance.isRelevant(
+          'sports',
+          'حريق يلتهم مخزنًا قرب ملعب كرة القدم والتحقيق جارٍ',
+          'كرة القدم تتوقف مؤقتًا',
+        ),
+        isFalse,
+      );
+      expect(
+        CategoryRelevance.isRelevant(
+          'sports',
+          'منتخب مصر يفوز في مباراة ودية',
+          'هدف وحيد حسم اللقاء',
+        ),
+        isTrue,
+      );
+    });
+
     test('all category is never filtered', () {
       expect(
         CategoryRelevance.isRelevant('all', 'أي عنوان', 'أي وصف'),
