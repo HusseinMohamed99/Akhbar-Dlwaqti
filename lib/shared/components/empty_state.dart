@@ -1,3 +1,4 @@
+import 'package:breaking_news/shared/components/dlwaqti_icon.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_colors.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -32,19 +33,7 @@ class EmptyState extends StatelessWidget {
             mainAxisSize: MainAxisSize.min,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
-              Container(
-                width: 56,
-                height: 56,
-                decoration: BoxDecoration(
-                  color: palette.primary.withValues(alpha: 0.1),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(
-                  icon,
-                  size: 28,
-                  color: palette.primary,
-                ),
-              ),
+              DlwaqtiIconBadge(icon: icon, size: 60),
               const SizedBox(height: 16),
               Text(
                 message,

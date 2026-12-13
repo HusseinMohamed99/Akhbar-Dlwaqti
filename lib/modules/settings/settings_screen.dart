@@ -2,6 +2,7 @@ import 'package:breaking_news/core/preferences/app_theme_preference.dart';
 import 'package:breaking_news/core/utils/article_sorting.dart';
 import 'package:breaking_news/modules/notifications/notifications_screen.dart';
 import 'package:breaking_news/modules/trust/trust_screens.dart';
+import 'package:breaking_news/shared/components/dlwaqti_icon.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/cubit/states.dart';
 import 'package:breaking_news/shared/services/remote_config_service.dart';
@@ -374,15 +375,7 @@ class _SettingsTile extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 8),
           child: Row(
             children: [
-              Container(
-                width: 42,
-                height: 42,
-                decoration: BoxDecoration(
-                  color: palette.primary.withValues(alpha: 0.12),
-                  shape: BoxShape.circle,
-                ),
-                child: Icon(icon, size: 21, color: palette.primary),
-              ),
+              DlwaqtiIconBadge(icon: icon, size: 42),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(

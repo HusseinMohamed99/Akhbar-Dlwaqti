@@ -1,5 +1,6 @@
 import 'package:breaking_news/core/services/live_data.dart';
 import 'package:breaking_news/shared/components/article_date.dart';
+import 'package:breaking_news/shared/components/dlwaqti_icon.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_colors.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_text_styles.dart';
 import 'package:flutter/material.dart';
@@ -68,7 +69,7 @@ class LiveStrip extends StatelessWidget {
     if (chips.isEmpty) return const SizedBox.shrink();
 
     return SizedBox(
-      height: 58,
+      height: 62,
       child: ListView.separated(
         scrollDirection: Axis.horizontal,
         padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -96,7 +97,7 @@ class LiveStrip extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(icon, size: 20, color: palette.primary),
+          DlwaqtiIconBadge(icon: icon, size: 34),
           const SizedBox(width: 8),
           Column(
             mainAxisAlignment: MainAxisAlignment.center,

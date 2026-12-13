@@ -95,7 +95,17 @@ class _StoryRingTile extends StatelessWidget {
                   child: Container(
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color: palette.card,
+                      gradient: selected
+                          ? LinearGradient(
+                              begin: AlignmentDirectional.topStart,
+                              end: AlignmentDirectional.bottomEnd,
+                              colors: [
+                                palette.primary.withValues(alpha: 0.16),
+                                palette.amber.withValues(alpha: 0.22),
+                              ],
+                            )
+                          : null,
+                      color: selected ? null : palette.card,
                     ),
                     alignment: Alignment.center,
                     child: Text(

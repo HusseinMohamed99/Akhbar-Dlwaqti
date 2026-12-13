@@ -16,7 +16,7 @@
         </intent>
     </queries>
    <application
-        android:label="Breaking News"
+        android:label="أخبار دلوقتي"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round">

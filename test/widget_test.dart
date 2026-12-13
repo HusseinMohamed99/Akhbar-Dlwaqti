@@ -1,8 +1,10 @@
+import 'package:breaking_news/core/services/live_data.dart';
 import 'package:breaking_news/layout/news_app/news_layout.dart';
 import 'package:breaking_news/modules/article/article_detail_screen.dart';
 import 'package:breaking_news/modules/onboarding/onboarding_screen.dart';
 import 'package:breaking_news/modules/saved/saved_screen.dart';
 import 'package:breaking_news/modules/search/search_screen.dart';
+import 'package:breaking_news/shared/components/live_strip.dart';
 import 'package:breaking_news/shared/components/widgets.dart';
 import 'package:breaking_news/shared/cubit/cubit.dart';
 import 'package:breaking_news/shared/l10n/arabic_localizations.dart';
@@ -606,6 +608,39 @@ void main() {
       await tester.pump();
       await tester.pump(const Duration(milliseconds: 50));
       expect(find.text('World breaking headline'), findsWidgets);
+    });
+
+    testWidgets('Home renders LiveStrip when a live snapshot exists',
+        (tester) async {
+      SharedPreferences.setMockInitialValues({});
+      await CacheHelper.init();
+      final cubit = NewsCubit(apiClient: _FakeNewsApiClient())..loadEgyptFeed();
+      cubit.liveSnapshot = LiveSnapshot(
+        temperatureC: 21,
+        weatherCode: 0,
+        usdEgp: 54.24,
+        gold21EgpPerGram: 5694,
+        fetchedAt: DateTime.now(),
+      );
+
+      await tester.pumpWidget(
+        BlocProvider.value(
+          value: cubit,
+          child: MaterialApp(
+            locale: const Locale('ar'),
+            supportedLocales: const [Locale('ar')],
+            localizationsDelegates: ArabicLocalizations.delegates,
+            theme: DlwaqtiTheme.light,
+            home: const NewsScreen(),
+          ),
+        ),
+      );
+      await tester.pump();
+
+      expect(find.byType(LiveStrip), findsOneWidget);
+      expect(find.textContaining('القاهرة 21°'), findsOneWidget);
+      expect(find.textContaining('الدولار 54.24'), findsOneWidget);
+      expect(find.textContaining('دهب عيار ٢١'), findsOneWidget);
     });
   });
 
