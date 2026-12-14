@@ -278,7 +278,7 @@ class OurSourcesScreen extends StatelessWidget {
           OutlinedButton.icon(
             onPressed: () => launchURL(
               Uri.parse(
-                'https://husseinmohamed99.github.io/Akhbar-Dlwaqti/privacy.html',
+                'https://husseinmohamed99.github.io/privacy/akhbar-dlwaqti/',
               ),
             ),
             icon: const Icon(Icons.privacy_tip_outlined),
