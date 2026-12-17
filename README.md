@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="docs/cover-1024x500.png" alt="أخبار دلوقتي" width="100%" style="max-width: 1024px;" />
+</p>
+
 <div align="center">
 
 <img src="docs/assets/dlwaqti-icon.png" alt="أخبار دلوقتي" width="120" />
