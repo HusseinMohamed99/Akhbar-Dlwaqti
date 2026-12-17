@@ -1,206 +1,151 @@
-# أخبار دلوقتي (Dlwaqti News)
+<div align="center">
 
-تطبيق إخباري عربي (RTL) يبدأ بأخبار **مصر أولاً**، مع تغطية شاملة لأخبار **العالم العربي** و**العالم** (بالإنجليزية)، مصمّم بهوية **«دلوقتي»** (ألوان دافئة مع الأخضر الزمردي `#0B6B4F` والعنبر `#F2A93B` وخط Cairo).
+<img src="docs/assets/dlwaqti-icon.png" alt="أخبار دلوقتي" width="120" />
 
-> **ملاحظة:** التطبيق غير منشور حالياً على **Google Play** أو **App Store**، ولا توجد تقييمات أو أرقام تحميلات منشورة بعد.
+# أخبار دلوقتي
+
+### أخبار مصر أولًا.. ومصدرها قدامك
+
+تطبيق أخبار عربي بيجيب الخبر من مصدره الرسمي مباشرة، وبيقولك بصراحة: الخبر ده أكدته كام مصدر، ومين نشره، وإمتى — من غير عناوين مضللة ومن غير ما يخبي عنك حاجة.
+
+[![الإصدار](https://img.shields.io/badge/version-2.5.10%20(17)-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/tag/v2.5.10)
+[![المنصة](https://img.shields.io/badge/platform-Android-14201B?style=for-the-badge&logo=android&logoColor=white)](#التحميل)
+[![Flutter](https://img.shields.io/badge/Flutter-Bloc-0B6B4F?style=for-the-badge&logo=flutter&logoColor=white)](#التقنيات)
+[![الاختبارات](https://img.shields.io/badge/tests-144%20passing-F2A93B?style=for-the-badge)](#الجودة-والاختبارات)
+
+[![حمّل التطبيق](https://img.shields.io/badge/⬇%20حمّل%20التطبيق-APK%2061.4%20MB-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.10/dlwaqti-news-2.5.10.apk)
+[![صفحة التطبيق](https://img.shields.io/badge/🌐%20صفحة%20التطبيق-اعرف%20أكتر-F2A93B?style=for-the-badge&labelColor=14201B)](https://husseinmohamed99.github.io/Akhbar-Dlwaqti/)
+[![سياسة الخصوصية](https://img.shields.io/badge/🔒%20سياسة%20الخصوصية-بياناتك%20على%20جهازك-14201B?style=for-the-badge)](https://husseinmohamed99.github.io/privacy/akhbar-dlwaqti/)
+
+</div>
 
 ---
 
-## المميزات الفعلية
+## ليه دلوقتي؟
 
-- **ثلاثة أقسام إخبارية متكاملة:**
-  - **مصر (الافتراضي):** أخبار مباشرة من خلاصات رسمية (المصري اليوم واليوم السابع) مع تصنيفات محلية (الكل، رياضة، صحة).
-  - **العالم العربي:** مصادر عربية مختارة واستعلامات عربية مخصصة.
-  - **العالم:** تغطية إنجليزية عبر مصادر مثل `BBC News` و`Associated Press` والبحث العالمي.
-- **واجهة «دلوقتي»:** شريط عاجل، بطاقة أهم خبر، شريط «الأبرز الآن» الأفقي، قائمة «أحدث الأخبار»، ودعم كامل للوضع الفاتح والوضع الداكن.
-- **قراءة المقال داخل التطبيق:** كشف تلقائي لاتجاه النص (عربي RTL أو إنجليزي LTR)، وقت القراءة التقديري، صندوق «الخلاصة في سطرين»، فتح المقال الأصلي في المتصفح (`url_launcher`)، ومشاركة الخبر (`share_plus`).
-- **بحث فوري وحفظ محلي:** بحث مع تأخير ذكي (debounce)، تبديل بين «العربية» و«كل اللغات»، حفظ آخر 5 عمليات بحث والمقالات المحفوظة محلياً عبر `SharedPreferences`.
-- **إشعارات محلية حقيقية:** جرس إشعارات بعدّاد غير مقروء فعلي، شاشة تنبيهات وإعدادات (عاجل/رياضة/صحة)، وتنبيه عند ظهور عنوان جديد فعلاً أثناء فتح التطبيق أو التحديث — من غير تكرار، ومن غير إشعارات سيرفر في الخلفية (لا يوجد باك إند).
-- **تحميل Shimmer مطابق للتصميم:** هياكل تحميل (skeletons) على شكل كل شاشة: الرئيسية، البحث، المحفوظات، وتفاصيل المقال، مع صور مخزنة مؤقتاً وبديل أنيق عند فشل الصورة.
-- **قراءة أريح:** سجل «قرأتها قبل كده» قابل للمسح، حجم خط قابل للتعديل داخل المقال، وشريط تقدم القراءة.
-- **يعمل أوفلاين بصدق:** آخر عناوين لكل قسم محفوظة على الجهاز وتظهر عند انقطاع الاتصال مع شريط «آخر تحديث».
-- **اهتماماتي وإعدادات:** فيد شخصي للمواضيع المتابَعة، شاشة إعدادات كاملة بمظهر حسب الجهاز، إحصائيات قراءة، ساعات هدوء للإشعارات، وتصدير المحفوظات.
-- **بحث ومحفوظات أذكى:** ترتيب نتائج البحث (الأحدث/الأقرب)، وبحث وفرز داخل المقالات المحفوظة، وسحب للتحديث في كل الأقسام.
-- **شاشة ترحيب وبوابات التشغيل:** تدفق ترحيب من 3 صفحات عند أول استخدام، وبوابات بدء التشغيل عبر **Firebase Remote Config** (`maintenance_mode` و`min_supported_version`) مع شاشات صيانة وتحديث إجباري، بالإضافة إلى تتبّع اختياري للأخطاء عبر **Sentry**.
+معظم تطبيقات الأخبار بتجمع عناوين من هنا وهناك وبتسيبك تخمن: الخبر ده حقيقي؟ مين قاله؟ وإمتى؟
 
-## إيه الجديد في 2.5.10
+**أخبار دلوقتي** اتبنى على فكرة واحدة: **الثقة باينة قدامك**. كل خبر شايل مصدره ونوعه ووقته ورابطه الأصلي، والتطبيق بيقارن نفس الخبر عند أكتر من مصدر وبيقولك النتيجة بصراحة:
 
-- **سياسة خصوصية بهوية التطبيق:** صفحة خصوصية جديدة بالعربي والإنجليزي على https://husseinmohamed99.github.io/privacy/akhbar-dlwaqti/ مربوطة من شاشة «مصادرنا» ومن صفحة التطبيق.
+- ✅ **«أكدته N مصادر»** — نفس الخبر منشور عند أكتر من مصدر مستقل، ودوس على الشارة تشوفهم كلهم.
+- ⚠️ **«مصدر واحد — لسه مش مؤكد»** — الخبر عند مصدر واحد بس لحد دلوقتي، فخده بحذر.
+- 🔴 شريط **«عاجل»** مش بيشتغل غير للأخبار المؤكدة من مصدرين على الأقل أو من وكالة أنباء.
 
-## إيه الجديد في 2.5.9
+## لقطات من التطبيق
 
-- **تحديث أدوات البناء:** Gradle 9.1.0 وAndroid Gradle Plugin 9.0.1 وKotlin 2.3.20، فاختفت تحذيرات الإصدارات عند التشغيل.
-- **إصلاح تنبيهات الإعدادات:** إزالة تحذير ListTile في شاشة الإشعارات من غير تغيير الشكل.
+| الرئيسية | الوضع الليلي | العالم العربي | العالم |
+| :---: | :---: | :---: | :---: |
+| ![الرئيسية](docs/screenshots/01-home-light.png) | ![الوضع الليلي](docs/screenshots/02-home-dark.png) | ![العالم العربي](docs/screenshots/03-arab-world.png) | ![العالم](docs/screenshots/04-world.png) |
 
-## إيه الجديد في 2.5.8
+| قراءة المقال | البحث | المحفوظات | الترحيب |
+| :---: | :---: | :---: | :---: |
+| ![قراءة المقال](docs/screenshots/05-article-arabic.png) | ![البحث](docs/screenshots/06-search.png) | ![المحفوظات](docs/screenshots/07-saved.png) | ![الترحيب](docs/screenshots/08-onboarding.png) |
 
-- **صور الأخبار:** استخراج الصورة من كل مواضعها في الخلاصات (enclosure وmedia:content وmedia:thumbnail وitunes:image وصور داخل نص الخبر) مع تفضيل أكبر نسخة، وتكبير صور سكاي نيوز عربية وبي بي سي عربي المصغرة، وترقية روابط http إلى https. المصادر اللي خلاصتها من غير صور أصلًا (المصري اليوم والجزيرة نت) بتظهر بالبديل البصري بهوية دلوقتي.
-- **تشغيل محلي كامل:** إعداد تشغيل جاهز في `.vscode/launch.json` بيقرأ المفتاح من ملف محلي غير ملتزم به (شوف «التشغيل على جهازك» تحت)، فكل الأقسام ومنها العالم تشتغل عند الضغط على Run.
+## المميزات
 
-## التشغيل على جهازك (Run locally)
+### 📰 أخبار من المصدر مباشرة
+- **مصر أولًا** من الخلاصات الرسمية للمصري اليوم واليوم السابع (بما فيها قسمي «صحة وطب» و«أخبار الرياضة»)، و**الوطن العربي** من سكاي نيوز عربية والجزيرة نت وبي بي سي عربي، و**العالم** بالإنجليزية.
+- محلل خلاصات RSS/Atom مكتوب يدويًا ومتسامح مع اختلافات المصادر، من غير أي مكتبة خارجية، ومن غير سحب محتوى (scraping) من المواقع.
+- دمج وإزالة تكرار وترتيب بالأحدث، مع فلترة صلة حقيقية: أخبار الحرائق والحوادث والجرائم ما تدخلش قسمي الصحة والرياضة لمجرد ذكر مستشفى أو مصابين.
 
-قسم العالم وبعض التصنيفات بيحتاجوا مفتاح NewsAPI. مرة واحدة بس:
+### 🛡️ طبقة الثقة
+- تجميع نفس الخبر من مصادر مختلفة (تطبيع عربي للعناوين + نافذة 12 ساعة) وحساب التأكيد — تكرار نفس المصدر ما بيتحسبش تأكيد.
+- **«اتأكد بنفسك»**: الصق أي خبر شفته على السوشيال ميديا، والتطبيق يدور عليه في مصادره ويقولك بصراحة لقاه ولا لأ — و«مش موجود عندنا» عمرها ما بتتقدم على إنها «كذب».
+- صفحة **«مصادرنا»** جوه التطبيق: مين بنقرأ منه، وإزاي بنحسب التأكيد، وحدوده إيه.
+
+### 📊 الشريط الحي
+طقس القاهرة، وسعر الدولار، والدهب عيار 21، والمباراة الجاية وآخر نتيجة — **كل رقم بمصدره ووقت تحديثه**، والدهب مكتوب عليه بصراحة «محسوب عالميًا، من غير مصنعية».
+
+### ✨ تجربة قراءة كاملة
+- قراءة المقال كاملًا جوه التطبيق لما المصدر ينشر النص كاملًا، وإلا ملخص + رابط الأصل. «الخلاصة في سطرين»، وقت قراءة تقديري، حجم خط قابل للتعديل، وشريط تقدم.
+- **«الأبرز الآن»**، بحث فوري، محفوظات، سجل قراءة، وبحث في أرشيف الأخبار المحملة على جهازك بحدوده المعلنة.
+- **اهتماماتي**: تابع مواضيع وكلمات، واكتم مصدر أو كلمة (المكتوم ما يدخلش في حساب التأكيد)، ورتّب الأقسام على مزاجك.
+- **«صباحك في دقيقة»**: أهم 5 أخبار مؤكدة في شاشة وإشعار صباحي واحد بيحترم ساعات الهدوء.
+- إشعارات محلية حقيقية بعدّاد غير مقروء، وضع ليلي كامل، كاش أوفلاين لآخر العناوين مع وقت آخر تحديث، وتحميل هيكلي مطابق لتصميم كل شاشة.
+
+## مصادرنا بصراحة
+
+| القسم | المصادر المباشرة |
+| --- | --- |
+| مصر | المصري اليوم، اليوم السابع (عام + صحة وطب + أخبار الرياضة) |
+| الوطن العربي | سكاي نيوز عربية (عام + رياضة)، الجزيرة نت، بي بي سي عربي |
+| العالم والبحث والاهتمامات | NewsAPI كمصدر مكمل واحتياطي |
+
+> **بكل وضوح:** مصراوي والأهرام مش مربوطين، لأن ما لقيناش ليهم خلاصة رسمية موثقة — وفضلنا نقول كده على إننا ننسب ليهم أخبار مش منهم. والتطبيق مش بينشر أي خبر من عنده؛ كل خبر برابطه الأصلي عند مصدره.
+
+## التحميل
+
+- **أحدث إصدار: 2.5.10 (17)** — [حمّل ملف التثبيت مباشرة (61.4 ميجابايت)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.10/dlwaqti-news-2.5.10.apk) أو من [صفحة الإصدارات](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases).
+- **هواوي AppGallery:** النسخة 2.5.1 قيد المراجعة حاليًا، وهنحط الرابط الرسمي هنا أول ما تتوافق.
+- بكل وضوح: ملف التثبيت الحالي موقّع بتوقيع تطوير (debug-signed) لحد ما يجهز توقيع الإصدار الرسمي، والتطبيق لسه مش على Google Play ولا App Store، فمفيش أرقام تحميلات أو تقييمات منشورة — ومش هنخترعها.
+
+## التقنيات
+
+| الجزء | المستخدم |
+| --- | --- |
+| الإطار واللغة | Flutter / Dart |
+| إدارة الحالة | Bloc (`flutter_bloc`) |
+| الشبكة والتخزين | Dio، SharedPreferences، صور مخزنة مؤقتًا |
+| الخلاصات | محلل RSS/Atom يدوي متسامح + استخراج صور متعدد المواضع وتكبير مصغرات المصادر |
+| البوابات والمراقبة | Firebase Remote Config (صيانة/حد أدنى للإصدار)، Sentry اختياري بمفتاح خارج الكود |
+| الهوية | خط Cairo، أخضر مزرق `#0B6B4F`، عنبر `#F2A93B`، حبر `#14201B`، كريمي `#F7F5F0` |
+| الأتمتة | GitHub Actions للفحص والإصدارات، Fastlane |
+
+### قرارات هندسية تستاهل تتشاف
+- **من غير باك إند ومن غير حسابات**: كل بياناتك (محفوظات، اهتمامات، إعدادات، كاش) على جهازك بس — راجع [سياسة الخصوصية](https://husseinmohamed99.github.io/privacy/akhbar-dlwaqti/).
+- **تحمل بطء المصادر**: إعادة محاولة بمهلات مدروسة، وسياسة أخبار قديمة صارمة في الصحة والرياضة (الأقدم من أسبوع ما يظهرش طول ما فيه حديث).
+- **أسرار بره الكود**: كل المفاتيح بتوصل وقت البناء بس، وما فيش أي مفتاح ملتزم بيه في المستودع.
+
+## الجودة والاختبارات
+
+- **144 اختبار** بيغطوا محلل الخلاصات، حساب التأكيد بين المصادر، فلترة صلة الأقسام، وسياسات حداثة الأخبار — بما فيها عناوين حقيقية سببت مشاكل قبل كده واتحولت لاختبارات دائمة.
+- فحص تلقائي على كل تغيير (تنسيق، تحليل ثابت بصفر ملاحظات، اختبارات) قبل الدمج، وإصدارات بتتبني وتنشر تلقائيًا من وسم الإصدار.
+
+## التشغيل على جهازك
+
+قسم العالم وبعض التصنيفات بيحتاجوا مفتاح NewsAPI خاص بيك. مرة واحدة بس:
 
 1. انسخ `.env.local.example.json` إلى `.env.local.json`.
-2. حط مفتاحك مكان `PUT_YOUR_KEY_HERE`.
-3. اضغط Run — إعداد `.vscode/launch.json` بيمرر `--dart-define-from-file=.env.local.json` تلقائيًا.
+2. حط مفتاحك مكان النص الإرشادي جواه.
+3. شغّل `flutter run --dart-define-from-file=.env.local.json` — أو اضغط Run وإعداد المشروع هيمرر الملف تلقائيًا.
 
-الملف `.env.local.json` موجود في `.gitignore` ومش بيتلتزم بيه أبدًا؛ المفتاح يفضل على جهازك بس.
-أو من الطرفية: `flutter run --dart-define-from-file=.env.local.json`
+الملف `.env.local.json` مستبعد من Git ومش بيتلتزم بيه أبدًا؛ مفتاحك يفضل على جهازك بس.
 
-One-time setup: copy `.env.local.example.json` to `.env.local.json`, paste your NewsAPI key, then Run — the key stays on your machine and is never committed.
+<details>
+<summary><b>سجل الإصدارات</b></summary>
 
-## إيه الجديد في 2.5.7
+- **2.5.10** — صفحة سياسة خصوصية بهوية التطبيق مربوطة من التطبيق وصفحة التطبيق.
+- **2.5.9** — تحديث أدوات البناء (Gradle 9.1.0، AGP 9.0.1، Kotlin 2.3.20) وإصلاح تحذيرات الإعدادات.
+- **2.5.8** — استخراج صور الأخبار من كل مواضعها في الخلاصات وتكبير مصغرات سكاي نيوز وبي بي سي، وتشغيل محلي كامل بملف مفاتيح محلي.
+- **2.5.7** — مصدر رياضة تاني مستقل (سكاي نيوز عربية) وتقوية جلب الخلاصات وسياسة الأخبار القديمة.
+- **2.5.6** — ترتيب الرياضة بالأحدث ومنع أخبار تنقيب الذهب من دخولها لمجرد كلمة «الأهلي».
+- **2.5.5** — ربط قسمي «صحة وطب» و«أخبار الرياضة» من اليوم السابع مباشرة.
+- **2.5.4** — منع أخبار الحرائق والكوارث والتحقيقات من قسم الصحة.
+- **2.5.3** — مصدر سعر الدهب ظاهر على الكارت زي باقي الشريط الحي.
+- **2.5.2** — وقت تحديث الشريط الحي ظاهر دايمًا وفلترة صلة أقوى.
+- **2.5.1** — إظهار الشريط الحي فعليًا، اسم التطبيق «أخبار دلوقتي» على الشاشة، وأيقونات بهوية دلوقتي.
+- **2.5.0** — المصادر المباشرة الرسمية وطبقة الثقة و«اتأكد بنفسك» والشريط الحي و«صباحك في دقيقة».
+- **2.3.0** — اهتماماتي، شاشة إعدادات كاملة، إحصائيات قراءة، وساعات هدوء.
+- **2.2.0** — إشعارات حقيقية، تحميل هيكلي، سجل قراءة، وكاش أوفلاين.
 
-- **إصلاح:** قسم الرياضة بقى ليه مصدر تاني مستقل (رياضة سكاي نيوز عربية) جنب اليوم السابع، وجلب الخلاصات بيحاول 3 مرات، والأخبار الأقدم من أسبوع ما بقتش تظهر في الصحة والرياضة طول ما فيه أي خبر حديث.
-
-## إيه الجديد في 2.5.6
-
-- **إصلاح:** قسم الرياضة بقى بيبدأ بأحدث أخبار «أخبار الرياضة» من اليوم السابع مرتبة من الأحدث، والأخبار الأقدم من أسبوع (ومنها «مباشر» قديمة) ما بقتش تظهر طول ما فيه أخبار حديثة كفاية، وخبر تنقيب الذهب ما بقاش يدخل الرياضة لمجرد كلمة «الأهلي» في عنوانه. كمان جلب الخلاصات بقى بيتحمل بطء المصدر وبيعيد المحاولة مرة.
-
-## إيه الجديد في 2.5.5
-
-- **إصلاح:** قسم الصحة ما بقاش فاضي — بقى بييجي مباشرة من قسم «صحة وطب» في اليوم السابع (أخبار صحية جديدة كل يوم)، ونفس الشيء لقسم الرياضة من «أخبار الرياضة»، مع بقاء منع أخبار الحرائق والحوادث والجرائم من القسمين.
-
-## إيه الجديد في 2.5.4
-
-- **إصلاح:** أخبار الحرائق والكوارث والتحقيقات ما بقتش تدخل قسم الصحة لمجرد ذكر مصابين أو مستشفى؛ قسم الصحة للأخبار الصحية فعلًا.
-
-## إيه الجديد في 2.5.3
-
-- **إصلاح:** كارت الدهب في الشريط الحي بقى بيبين مصدره (Naharda) زي الطقس والدولار والمباريات، مع ملحوظة «محسوب عالميًا، من غير مصنعية» ووقت التحديث.
-
-## إيه الجديد في 2.5.2
-
-- **إصلاح:** الشريط الحي بيبين وقت تحديثه دايمًا — البيانات الجديدة «اتحدث الآن» والمحفوظة «آخر تحديث».
-- **إصلاح:** قسم الصحة ما بقاش يدخله أخبار شرطة وحوادث لمجرد ذكر مستشفى؛ فلترة صلة بالعنوان والوصف، ونفس الحماية لقسم الرياضة.
-- **تحسين:** تباين أيقونات الأقسام غير المختارة في الوضع الفاتح بقى أوضح.
-
-## إيه الجديد في 2.5.1
-
-- **إصلاح:** الشريط الحي (طقس القاهرة والدولار والدهب عيار 21 والمباريات) بقى ظاهر فعلًا في الشاشة الرئيسية — كان بيتحمّل ومش بيترسم.
-- **إصلاح:** اسم التطبيق على شاشة الموبايل بقى «أخبار دلوقتي» بدل الاسم القديم.
-- **أيقونات بهوية دلوقتي:** شارات متدرجة من الأخضر المزرق للكهرماني بنقطة «عاجل» في التنقل والشريط الحي والإعدادات، وختم تأكيد مرسوم خصيصًا لشارة «أكدته مصادر».
-
-## إيه الجديد في 2.5.0
-
-- **مصادر مباشرة رسمية:** أخبار مصر من خلاصات المصري اليوم واليوم السابع، والوطن العربي من سكاي نيوز عربية والجزيرة نت وبي بي سي عربي — مباشرة من المصدر.
-- **طبقة ثقة:** كل خبر بيبان مصدره ونوعه ووقته، و«أكدته N مصادر» أو «مصدر واحد — لسه مش مؤكد»، وشريط «عاجل» للأخبار المؤكدة بس.
-- **اتأكد بنفسك 🔎:** الصق أي خبر شفته على السوشيال ميديا وهنشوف مصادرنا نشرته ولا لا، بصراحة كاملة.
-- **مصادرنا وسياسة خصوصية** منشورة: مين بنقرأ منه وإزاي بنحسب التأكيد وحدوده.
-- **شريط حي:** طقس القاهرة وسعر الدولار والدهب عيار 21 (محسوب عالميًا من غير مصنعية) بمصدر كل رقم ووقت تحديثه.
-- **قراءة كاملة جوه التطبيق** لما المصدر ينشر النص كاملًا، وإلا ملخص + رابط الأصل.
-- **مباريات:** المباراة الجاية وآخر نتيجة للأهلي والزمالك والمنتخب (بحدود المصدر المجاني).
-- **تخصيص أعمق:** كتم مصدر أو كلمة، وترتيب الأقسام على مزاجك.
-- **صباحك في دقيقة ☀️:** أهم 5 أخبار مؤكدة من امبارح بالليل، شاشة وإشعار صباحي واحد.
-- **بحث في الأرشيف** اللي اتحمّل على جهازك، بحدوده مكتوبة بصراحة.
-
-## إيه الجديد في 2.3.0
-
-- **اهتماماتي ⭐:** تابع مواضيع جاهزة (الأهلي، الزمالك، الدهب، الطقس…) أو كلماتك الخاصة، وآخر أخبارها تتجمع في فيد شخصي واحد.
-- **شاشة إعدادات كاملة:** مظهر حسب الجهاز/فاتح/غامق، حجم خط المقال، إدارة بياناتك على الجهاز، مشاركة التطبيق، وقسم «عن» بصدق كامل.
-- **فيد أذكى:** «حمّل أخبار أقدم» في مصر والعالم العربي، وإزالة العناوين المكررة من المصادر.
-- **المقال أكمل:** «اقرأ كمان» بمقالات ذات صلة من الأخبار المحملة فعلاً، نسخ رابط المقال، ونص قابل للتحديد.
-- **إحصائيات قراءتك:** قريت كام النهاردة وإجمالي وأيام ورا بعض — أرقام حقيقية من سجلك المحلي.
-- **ساعات هدوء للإشعارات** (11 بالليل – 7 الصبح) و**تصدير المحفوظات** كنسخة احتياطية.
-
-## إيه الجديد في 2.2.0
-
-- إصلاح جرس الإشعارات: كان زر تحديث متنكراً، وبقى إشعارات حقيقية بصندوق وارد وإعدادات وعدّاد غير مقروء.
-- Shimmer مطابق لتصميم كل شاشة بدل مؤشرات تحميل عامة.
-- سجل قراءة، حجم خط للمقال، شريط تقدم قراءة.
-- كاش أوفلاين لآخر العناوين مع وقت آخر تحديث.
-- ترتيب بحث (الأحدث/الأقرب) وبحث وفرز في المحفوظات.
-
-## لقطات الشاشة
-
-| الرئيسية (فاتح) | الرئيسية (داكن) | العالم العربي | العالم |
-| :---: | :---: | :---: | :---: |
-| ![الرئيسية فاتح](docs/screenshots/01-home-light.png) | ![الرئيسية داكن](docs/screenshots/02-home-dark.png) | ![العالم العربي](docs/screenshots/03-arab-world.png) | ![العالم](docs/screenshots/04-world.png) |
-
-| تفاصيل المقال | البحث | المحفوظات | الترحيب |
-| :---: | :---: | :---: | :---: |
-| ![تفاصيل المقال](docs/screenshots/05-article-arabic.png) | ![البحث](docs/screenshots/06-search.png) | ![المحفوظات](docs/screenshots/07-saved.png) | ![الترحيب](docs/screenshots/08-onboarding.png) |
-
-## التقنيات المستخدمة
-
-- **الإطار واللغة:** Flutter `3.47.7` / Dart `3.13.5`
-- **إدارة الحالة:** `flutter_bloc` & `bloc`
-- **الشبكة والتخزين:** `dio`، `shared_preferences`، `cached_network_image`
-- **الواجهة والمشاركة:** `flutter_screenutil`، `shimmer`، `carousel_slider`، `url_launcher`، `share_plus`، `flutter_local_notifications`، وخط `Cairo` المضمّن
-- **السحابة والمراقبة:** `firebase_core`، `firebase_remote_config`، `sentry_flutter`
-- **الأتمتة والنشر:** Fastlane (`android/fastlane/Fastfile`، `ios/fastlane/Fastfile`) وGitHub Actions CI
-
-## طريقة التشغيل محلياً
-
-يتطلب التطبيق مفتاح NewsAPI يمرّر عبر `--dart-define` عند التشغيل أو البناء (لا يتم تضمين أي مفاتيح داخل الشيفرة المصدرية):
-
-```bash
-flutter pub get
-flutter run --dart-define=NEWS_API_KEY=YOUR_NEWS_API_KEY
-```
-
-### ملاحظات Firebase وSentry
-
-- **Firebase Remote Config:** يتحقق التطبيق عند الإقلاع من `maintenance_mode` (الافتراضي `false`) و`min_supported_version` (الافتراضي `2.0.0`). إذا تعذر الوصول إلى Firebase أو فشلت التهيئة، يكمل التطبيق العمل بالإعدادات الافتراضية دون تعليق.
-- **Sentry:** يُفعَّل تتبّع الأخطاء **فقط** عند تمرير `--dart-define=SENTRY_DSN=...` بقيمة غير فارغة، ويكون معطّلاً تماماً عندما تكون القيمة فارغة:
-
-```bash
-flutter run \
-  --dart-define=NEWS_API_KEY=YOUR_NEWS_API_KEY \
-  --dart-define=SENTRY_DSN=YOUR_SENTRY_DSN \
-  --dart-define=APP_ENV=development
-```
+</details>
 
 ---
 
-# Dlwaqti News (أخبار دلوقتي)
+## English summary
 
-An Arabic-first (RTL) Flutter news reader designed for an Egyptian audience — surfacing **Egypt** by default, alongside **Arab World** and **World** (English) sections in the **Dlwaqti** design identity (`#0B6B4F` teal, `#F2A93B` amber, bundled **Cairo** typography).
+**Dlwaqti News (أخبار دلوقتي)** is an Arabic-first, Egypt-first Flutter news reader built around one idea: **visible trust**. It reads directly from official RSS feeds (Al-Masry Al-Youm, Youm7, Sky News Arabia, Al Jazeera Arabic, BBC Arabic) with a hand-rolled tolerant RSS/Atom parser — no scraping, no backend, no accounts. Every story shows its source, type, time, and original link; cross-source clustering labels stories «confirmed by N sources» or honestly «single source — not yet confirmed», and the breaking bar only fires for corroborated stories. A paste-a-claim checker, a live strip (Cairo weather, USD/EGP, 21k gold — each with source and update time), interests with source/keyword muting, a morning digest, offline cache, and full dark mode round it out. Built with Flutter + Bloc, Firebase Remote Config gates, optional Sentry, 144 tests, and GitHub Actions CI/CD.
 
-> **Distribution status:** This app is **not currently published on Google Play or the Apple App Store**. No public download counts or store ratings exist yet.
+**Status, honestly:** v2.5.10 (17) is published as a GitHub Release APK (debug-signed for now); v2.5.1 is in review on Huawei AppGallery; not yet on Google Play or the App Store, so there are no published download counts or ratings.
 
-## Implemented Features
+---
 
-- **Three Discovery Sections:**
-  - **Egypt (default):** Arabic keyword-powered NewsAPI feed with Egyptian topic filters (Sports, Business, Science, Technology, Health, Entertainment).
-  - **Arab World:** Arabic NewsAPI sources and regional queries.
-  - **World:** English headlines via `BBC News`, `Associated Press`, and global search.
-- **Dlwaqti UI & Theming:** Breaking ticker (`عاجل`), Hero card, Top Now horizontal rail, latest news list, and Light/Dark modes.
-- **In-App Article Reader:** Automatic per-article direction detection (Arabic RTL vs English LTR), estimated reading time, two-line summary highlight, external full-article launch (`url_launcher`), and native sharing (`share_plus`).
-- **Search & Local Bookmarks:** Debounced search with Arabic/All-languages toggle, last 5 recent queries, and offline bookmark persistence via `SharedPreferences`.
-- **Onboarding & Startup Gates:** 3-page Arabic onboarding (`onboarding_done`), startup **Firebase Remote Config** checks (`maintenance_mode` and `min_supported_version`) with retry/re-check screens, and optional **Sentry** error reporting.
+<div align="center">
 
-## Tech Stack
+### صُنع بواسطة [حسين محمد](https://HusseinMohamed99.github.io)
 
-- **Framework:** Flutter `3.47.7` / Dart `3.13.5`
-- **State Management:** `flutter_bloc` / `bloc`
-- **Networking & Persistence:** `dio`, `shared_preferences`, `cached_network_image`
-- **UI & Utilities:** `flutter_screenutil`, `shimmer`, `carousel_slider`, `url_launcher`, `share_plus`, bundled Cairo font
-- **Config & Monitoring:** `firebase_core`, `firebase_remote_config`, `sentry_flutter`
-- **CI/CD:** GitHub Actions (`.github/workflows/ci.yml`), Fastlane lanes for Android and iOS
+مطوّر تطبيقات موبايل — [البورتفوليو](https://HusseinMohamed99.github.io) · [LinkedIn](https://www.linkedin.com/in/husseinmohamed99) · [صفحة التطبيق](https://husseinmohamed99.github.io/Akhbar-Dlwaqti/) · [سياسة الخصوصية](https://husseinmohamed99.github.io/privacy/akhbar-dlwaqti/)
 
-## Running Locally
+ملاحظات أو مشكلة؟ افتح [Issue](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/issues) وهنرد عليك.
 
-Pass your own NewsAPI key via `--dart-define`:
-
-```bash
-flutter pub get
-flutter run --dart-define=NEWS_API_KEY=YOUR_NEWS_API_KEY
-```
-
-### Firebase & Sentry Notes
-
-- **Firebase Remote Config:** Evaluates `maintenance_mode` (default `false`) and `min_supported_version` (default `2.0.0`) before mounting the home screen, falling back safely to defaults if Firebase is unavailable.
-- **Sentry:** Initialized **only** when `--dart-define=SENTRY_DSN` is non-empty (`--dart-define=APP_ENV` defaults to `development`). When `SENTRY_DSN` is empty, Sentry stays completely disabled:
-
-```bash
-flutter run \
-  --dart-define=NEWS_API_KEY=YOUR_NEWS_API_KEY \
-  --dart-define=SENTRY_DSN=YOUR_SENTRY_DSN \
-  --dart-define=APP_ENV=development
-```
-
-## Issues & Support
-
-Report bugs or feedback via [GitHub Issues](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/issues).
+</div>
