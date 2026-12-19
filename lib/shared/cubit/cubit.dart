@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:breaking_news/core/backup/dlwaqti_backup.dart';
 import 'package:breaking_news/core/preferences/app_theme_preference.dart';
 import 'package:breaking_news/core/digest/morning_digest.dart';
 import 'package:breaking_news/core/preferences/followed_topics.dart';
@@ -1250,6 +1251,69 @@ class NewsCubit extends Cubit<NewsStates> {
       if (url.isNotEmpty) buffer.writeln(url);
     }
     return buffer.toString().trim();
+  }
+
+  /// Full real-file backup (JSON) of the user's on-device data.
+  String buildBackupJson() {
+    return DlwaqtiBackup(
+      savedArticles: savedArticles,
+      followedTopicKeys: followedTopicKeys,
+      customTopics: customTopics,
+      sourcePreferences: sourcePreferences,
+      notificationPreferences: notificationPreferences,
+      themePreferenceName: themePreference.name,
+      articleFontScale: articleFontScale,
+      recentSearches: recentSearches,
+    ).encode();
+  }
+
+  /// Imports a backup file's contents, replacing on-device data.
+  /// Returns the number of restored saved articles, or null when the
+  /// contents are not a valid Dlwaqti backup (nothing is touched).
+  Future<int?> importBackupJson(String raw) async {
+    final backup = DlwaqtiBackup.decode(raw);
+    if (backup == null) return null;
+    savedArticles = backup.savedArticles;
+    followedTopicKeys = backup.followedTopicKeys;
+    customTopics = backup.customTopics;
+    sourcePreferences = backup.sourcePreferences;
+    notificationPreferences = backup.notificationPreferences;
+    recentSearches = backup.recentSearches;
+    await CacheHelper.putString(
+      key: savedArticlesKey,
+      value: encodeSavedArticles(savedArticles),
+    );
+    await CacheHelper.putStringList(
+      key: followedTopicsKey,
+      value: followedTopicKeys,
+    );
+    await CacheHelper.putStringList(
+      key: customTopicsKey,
+      value: customTopics,
+    );
+    await CacheHelper.putString(
+      key: sourcePreferencesKey,
+      value: sourcePreferences.encode(),
+    );
+    await CacheHelper.putString(
+      key: notificationPreferencesKey,
+      value: notificationPreferences.encode(),
+    );
+    await CacheHelper.putStringList(
+      key: recentSearchesKey,
+      value: recentSearches,
+    );
+    await setThemePreference(
+      AppThemePreference.decode(backup.themePreferenceName),
+    );
+    await setArticleFontScale(backup.articleFontScale);
+    if (!isClosed) {
+      emit(NewsBookmarksChangedState());
+      emit(NewsInterestsChangedState());
+      emit(NewsSettingsChangedState());
+    }
+    unawaited(loadInterestsFeed(forceRefresh: true));
+    return savedArticles.length;
   }
 
   // --- Reading history & article font size ---

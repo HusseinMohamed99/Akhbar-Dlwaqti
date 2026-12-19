@@ -15,7 +15,7 @@
 [![الإصدار](https://img.shields.io/badge/version-2.5.10%20(17)-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/tag/v2.5.10)
 [![المنصة](https://img.shields.io/badge/platform-Android-14201B?style=for-the-badge&logo=android&logoColor=white)](#التحميل)
 [![Flutter](https://img.shields.io/badge/Flutter-Bloc-0B6B4F?style=for-the-badge&logo=flutter&logoColor=white)](#التقنيات)
-[![الاختبارات](https://img.shields.io/badge/tests-144%20passing-F2A93B?style=for-the-badge)](#الجودة-والاختبارات)
+[![الاختبارات](https://img.shields.io/badge/tests-147%20passing-F2A93B?style=for-the-badge)](#الجودة-والاختبارات)
 
 [![حمّل التطبيق](https://img.shields.io/badge/⬇%20حمّل%20التطبيق-APK%2061.4%20MB-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.10/dlwaqti-news-2.5.10.apk)
 [![صفحة التطبيق](https://img.shields.io/badge/🌐%20صفحة%20التطبيق-اعرف%20أكتر-F2A93B?style=for-the-badge&labelColor=14201B)](https://husseinmohamed99.github.io/Akhbar-Dlwaqti/)
@@ -118,6 +118,7 @@
 <details>
 <summary><b>سجل الإصدارات</b></summary>
 
+- **2.5.11** — مشاركة الخبر بصورة بهوية التطبيق مع رابط التطبيق، ونسخة احتياطية ملف حقيقي (محفوظات واهتمامات وإعدادات) مع استيراد.
 - **2.5.10** — صفحة سياسة خصوصية بهوية التطبيق مربوطة من التطبيق وصفحة التطبيق.
 - **2.5.9** — تحديث أدوات البناء (Gradle 9.1.0، AGP 9.0.1، Kotlin 2.3.20) وإصلاح تحذيرات الإعدادات.
 - **2.5.8** — استخراج صور الأخبار من كل مواضعها في الخلاصات وتكبير مصغرات سكاي نيوز وبي بي سي، وتشغيل محلي كامل بملف مفاتيح محلي.

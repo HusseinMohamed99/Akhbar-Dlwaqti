@@ -1,6 +1,9 @@
 import 'package:breaking_news/core/utils/article_feed_quality.dart';
 import 'package:breaking_news/core/utils/article_sorting.dart';
+import 'dart:ui' as ui;
+
 import 'package:breaking_news/shared/components/news_card.dart';
+import 'package:breaking_news/shared/components/share_card.dart';
 import 'package:breaking_news/shared/components/article_date.dart';
 import 'package:breaking_news/shared/components/article_image.dart';
 import 'package:breaking_news/shared/components/launcher.dart';
@@ -12,6 +15,7 @@ import 'package:breaking_news/shared/models/article.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_colors.dart';
 import 'package:breaking_news/shared/styles/dlwaqti_text_styles.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:share_plus/share_plus.dart';
@@ -97,7 +101,53 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
       await widget.onShare!(text);
       return;
     }
-    await SharePlus.instance.share(ShareParams(text: text));
+    // Identity image card + article link + app landing link.
+    final shareText = '$text\n\nمن أخبار دلوقتي: '
+        'https://husseinmohamed99.github.io/Akhbar-Dlwaqti/';
+    // Render the identity card off-screen only for the capture, so
+    // it never duplicates the on-screen headline in the tree.
+    final shareCardKey = GlobalKey();
+    final overlay = Overlay.of(context);
+    final entry = OverlayEntry(
+      builder: (_) => Positioned(
+        left: -2000,
+        top: 0,
+        child: RepaintBoundary(
+          key: shareCardKey,
+          child: DlwaqtiShareCard(article: article),
+        ),
+      ),
+    );
+    overlay.insert(entry);
+    try {
+      await WidgetsBinding.instance.endOfFrame;
+      final boundary = shareCardKey.currentContext?.findRenderObject()
+          as RenderRepaintBoundary?;
+      if (boundary != null) {
+        final image = await boundary.toImage(pixelRatio: 2);
+        final bytes = await image.toByteData(format: ui.ImageByteFormat.png);
+        if (bytes != null) {
+          await SharePlus.instance.share(
+            ShareParams(
+              files: [
+                XFile.fromData(
+                  bytes.buffer.asUint8List(),
+                  name: 'dlwaqti-share.png',
+                  mimeType: 'image/png',
+                ),
+              ],
+              text: shareText,
+            ),
+          );
+          return;
+        }
+      }
+    } catch (_) {
+      // Fall through to text-only sharing below.
+    } finally {
+      entry.remove();
+    }
+    await SharePlus.instance.share(ShareParams(text: shareText));
   }
 
   @override
