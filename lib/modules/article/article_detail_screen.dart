@@ -44,7 +44,6 @@ class ArticleDetailScreen extends StatefulWidget {
 
 class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
   final ScrollController _scrollController = ScrollController();
-  final GlobalKey _shareCardKey = GlobalKey();
   double _readingProgress = 0;
 
   Article get article => widget.article;
@@ -105,8 +104,24 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
     // Identity image card + article link + app landing link.
     final shareText = '$text\n\nمن أخبار دلوقتي: '
         'https://husseinmohamed99.github.io/Akhbar-Dlwaqti/';
+    // Render the identity card off-screen only for the capture, so
+    // it never duplicates the on-screen headline in the tree.
+    final shareCardKey = GlobalKey();
+    final overlay = Overlay.of(context);
+    final entry = OverlayEntry(
+      builder: (_) => Positioned(
+        left: -2000,
+        top: 0,
+        child: RepaintBoundary(
+          key: shareCardKey,
+          child: DlwaqtiShareCard(article: article),
+        ),
+      ),
+    );
+    overlay.insert(entry);
     try {
-      final boundary = _shareCardKey.currentContext?.findRenderObject()
+      await WidgetsBinding.instance.endOfFrame;
+      final boundary = shareCardKey.currentContext?.findRenderObject()
           as RenderRepaintBoundary?;
       if (boundary != null) {
         final image = await boundary.toImage(pixelRatio: 2);
@@ -129,6 +144,8 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
       }
     } catch (_) {
       // Fall through to text-only sharing below.
+    } finally {
+      entry.remove();
     }
     await SharePlus.instance.share(ShareParams(text: shareText));
   }
@@ -175,15 +192,6 @@ class _ArticleDetailScreenState extends State<ArticleDetailScreen> {
       backgroundColor: palette.background,
       body: Stack(
         children: [
-          // Off-screen identity card captured for image sharing.
-          Positioned(
-            left: -2000,
-            top: 0,
-            child: RepaintBoundary(
-              key: _shareCardKey,
-              child: DlwaqtiShareCard(article: article),
-            ),
-          ),
           SingleChildScrollView(
             controller: _scrollController,
             physics: const BouncingScrollPhysics(),
