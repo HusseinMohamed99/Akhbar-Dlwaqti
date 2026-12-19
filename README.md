@@ -12,12 +12,12 @@
 
 تطبيق أخبار عربي بيجيب الخبر من مصدره الرسمي مباشرة، وبيقولك بصراحة: الخبر ده أكدته كام مصدر، ومين نشره، وإمتى — من غير عناوين مضللة ومن غير ما يخبي عنك حاجة.
 
-[![الإصدار](https://img.shields.io/badge/version-2.5.10%20(17)-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/tag/v2.5.10)
+[![الإصدار](https://img.shields.io/badge/version-2.5.11%20(18)-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/tag/v2.5.11)
 [![المنصة](https://img.shields.io/badge/platform-Android-14201B?style=for-the-badge&logo=android&logoColor=white)](#التحميل)
 [![Flutter](https://img.shields.io/badge/Flutter-Bloc-0B6B4F?style=for-the-badge&logo=flutter&logoColor=white)](#التقنيات)
 [![الاختبارات](https://img.shields.io/badge/tests-147%20passing-F2A93B?style=for-the-badge)](#الجودة-والاختبارات)
 
-[![حمّل التطبيق](https://img.shields.io/badge/⬇%20حمّل%20التطبيق-APK%2061.4%20MB-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.10/dlwaqti-news-2.5.10.apk)
+[![حمّل التطبيق](https://img.shields.io/badge/⬇%20حمّل%20التطبيق-APK%2061.6%20MB-0B6B4F?style=for-the-badge)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.11/dlwaqti-news-2.5.11.apk)
 [![صفحة التطبيق](https://img.shields.io/badge/🌐%20صفحة%20التطبيق-اعرف%20أكتر-F2A93B?style=for-the-badge&labelColor=14201B)](https://husseinmohamed99.github.io/Akhbar-Dlwaqti/)
 [![سياسة الخصوصية](https://img.shields.io/badge/🔒%20سياسة%20الخصوصية-بياناتك%20على%20جهازك-14201B?style=for-the-badge)](https://husseinmohamed99.github.io/privacy/akhbar-dlwaqti/)
 
@@ -79,7 +79,7 @@
 
 ## التحميل
 
-- **أحدث إصدار: 2.5.10 (17)** — [حمّل ملف التثبيت مباشرة (61.4 ميجابايت)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.10/dlwaqti-news-2.5.10.apk) أو من [صفحة الإصدارات](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases).
+- **أحدث إصدار: 2.5.11 (18)** — [حمّل ملف التثبيت مباشرة (61.6 ميجابايت)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.11/dlwaqti-news-2.5.11.apk) أو من [صفحة الإصدارات](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases).
 - **هواوي AppGallery:** النسخة 2.5.1 قيد المراجعة حاليًا، وهنحط الرابط الرسمي هنا أول ما تتوافق.
 - بكل وضوح: ملف التثبيت الحالي موقّع بتوقيع تطوير (debug-signed) لحد ما يجهز توقيع الإصدار الرسمي، والتطبيق لسه مش على Google Play ولا App Store، فمفيش أرقام تحميلات أو تقييمات منشورة — ومش هنخترعها.
 
@@ -102,7 +102,7 @@
 
 ## الجودة والاختبارات
 
-- **144 اختبار** بيغطوا محلل الخلاصات، حساب التأكيد بين المصادر، فلترة صلة الأقسام، وسياسات حداثة الأخبار — بما فيها عناوين حقيقية سببت مشاكل قبل كده واتحولت لاختبارات دائمة.
+- **147 اختبار** بيغطوا محلل الخلاصات، حساب التأكيد بين المصادر، فلترة صلة الأقسام، وسياسات حداثة الأخبار — بما فيها عناوين حقيقية سببت مشاكل قبل كده واتحولت لاختبارات دائمة.
 - فحص تلقائي على كل تغيير (تنسيق، تحليل ثابت بصفر ملاحظات، اختبارات) قبل الدمج، وإصدارات بتتبني وتنشر تلقائيًا من وسم الإصدار.
 
 ## التشغيل على جهازك
@@ -119,6 +119,7 @@
 <summary><b>سجل الإصدارات</b></summary>
 
 - **2.5.11** — مشاركة الخبر بصورة بهوية التطبيق مع رابط التطبيق، ونسخة احتياطية ملف حقيقي (محفوظات واهتمامات وإعدادات) مع استيراد.
+- **2.5.11** — مشاركة الخبر بكارت صورة بهوية التطبيق مع الروابط، ونسخة احتياطية حقيقية في ملف مع الاستيراد.
 - **2.5.10** — صفحة سياسة خصوصية بهوية التطبيق مربوطة من التطبيق وصفحة التطبيق.
 - **2.5.9** — تحديث أدوات البناء (Gradle 9.1.0، AGP 9.0.1، Kotlin 2.3.20) وإصلاح تحذيرات الإعدادات.
 - **2.5.8** — استخراج صور الأخبار من كل مواضعها في الخلاصات وتكبير مصغرات سكاي نيوز وبي بي سي، وتشغيل محلي كامل بملف مفاتيح محلي.
@@ -139,9 +140,9 @@
 
 ## English summary
 
-**Dlwaqti News (أخبار دلوقتي)** is an Arabic-first, Egypt-first Flutter news reader built around one idea: **visible trust**. It reads directly from official RSS feeds (Al-Masry Al-Youm, Youm7, Sky News Arabia, Al Jazeera Arabic, BBC Arabic) with a hand-rolled tolerant RSS/Atom parser — no scraping, no backend, no accounts. Every story shows its source, type, time, and original link; cross-source clustering labels stories «confirmed by N sources» or honestly «single source — not yet confirmed», and the breaking bar only fires for corroborated stories. A paste-a-claim checker, a live strip (Cairo weather, USD/EGP, 21k gold — each with source and update time), interests with source/keyword muting, a morning digest, offline cache, and full dark mode round it out. Built with Flutter + Bloc, Firebase Remote Config gates, optional Sentry, 144 tests, and GitHub Actions CI/CD.
+**Dlwaqti News (أخبار دلوقتي)** is an Arabic-first, Egypt-first Flutter news reader built around one idea: **visible trust**. It reads directly from official RSS feeds (Al-Masry Al-Youm, Youm7, Sky News Arabia, Al Jazeera Arabic, BBC Arabic) with a hand-rolled tolerant RSS/Atom parser — no scraping, no backend, no accounts. Every story shows its source, type, time, and original link; cross-source clustering labels stories «confirmed by N sources» or honestly «single source — not yet confirmed», and the breaking bar only fires for corroborated stories. A paste-a-claim checker, a live strip (Cairo weather, USD/EGP, 21k gold — each with source and update time), interests with source/keyword muting, a morning digest, offline cache, and full dark mode round it out. Built with Flutter + Bloc, Firebase Remote Config gates, optional Sentry, 147 tests, and GitHub Actions CI/CD.
 
-**Status, honestly:** v2.5.10 (17) is published as a GitHub Release APK (debug-signed for now); v2.5.1 is in review on Huawei AppGallery; not yet on Google Play or the App Store, so there are no published download counts or ratings.
+**Status, honestly:** v2.5.11 (18) is published as a GitHub Release APK (debug-signed for now); v2.5.1 is in review on Huawei AppGallery; not yet on Google Play or the App Store, so there are no published download counts or ratings.
 
 ---
 
