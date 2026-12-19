@@ -1,3 +1,6 @@
+import 'dart:convert';
+
+import 'package:breaking_news/core/backup/dlwaqti_backup.dart';
 import 'package:breaking_news/core/preferences/app_theme_preference.dart';
 import 'package:breaking_news/core/utils/article_sorting.dart';
 import 'package:breaking_news/modules/notifications/notifications_screen.dart';
@@ -48,6 +51,48 @@ class SettingsScreen extends StatelessWidget {
       ),
     );
     if (confirmed == true) onConfirm();
+  }
+
+  Future<void> _importBackup(
+    BuildContext context,
+    NewsCubit cubit,
+  ) async {
+    final controller = TextEditingController();
+    final raw = await showDialog<String>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text('استيراد نسخة احتياطية'),
+        content: TextField(
+          controller: controller,
+          maxLines: 6,
+          decoration: const InputDecoration(
+            hintText: 'الصق محتوى ملف dlwaqti-backup.json هنا',
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('إلغاء'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(controller.text),
+            child: const Text('استيراد'),
+          ),
+        ],
+      ),
+    );
+    if (raw == null || raw.trim().isEmpty || !context.mounted) return;
+    final restored = await cubit.importBackupJson(raw);
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text(
+          restored == null
+              ? 'ده مش ملف نسخة احتياطية من أخبار دلوقتي، ما اتغيرش حاجة'
+              : 'تمام، رجعنا بياناتك و$restored مقال محفوظ',
+        ),
+      ),
+    );
   }
 
   @override
@@ -152,19 +197,32 @@ class SettingsScreen extends StatelessWidget {
                     children: [
                       _SettingsTile(
                         icon: Icons.ios_share_rounded,
-                        title: 'تصدير المحفوظات',
-                        subtitle: cubit.savedArticles.isEmpty
-                            ? 'احفظ مقالات الأول وبعدين صدّرها'
-                            : 'ابعت قائمة محفوظاتك لأي مكان كنسخة احتياطية',
-                        onTap: cubit.savedArticles.isEmpty
-                            ? null
-                            : () {
-                                SharePlus.instance.share(
-                                  ShareParams(
-                                    text: cubit.buildSavedExportText(),
-                                  ),
-                                );
-                              },
+                        title: 'نسخة احتياطية (ملف)',
+                        subtitle:
+                            'ملف حقيقي فيه محفوظاتك واهتماماتك وإعداداتك، '
+                            'احفظه في أي مكان يعجبك',
+                        onTap: () {
+                          SharePlus.instance.share(
+                            ShareParams(
+                              files: [
+                                XFile.fromData(
+                                  utf8.encode(cubit.buildBackupJson()),
+                                  name: DlwaqtiBackup.fileName,
+                                  mimeType: 'application/json',
+                                ),
+                              ],
+                              text: 'نسخة احتياطية من أخبار دلوقتي',
+                            ),
+                          );
+                        },
+                      ),
+                      const SizedBox(height: 6),
+                      _SettingsTile(
+                        icon: Icons.file_download_outlined,
+                        title: 'استيراد نسخة احتياطية',
+                        subtitle:
+                            'الصق محتوى ملف النسخة الاحتياطية وهنرجع بياناتك',
+                        onTap: () => _importBackup(context, cubit),
                       ),
                       const SizedBox(height: 6),
                       _SettingsTile(
