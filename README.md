@@ -80,7 +80,7 @@
 ## التحميل
 
 - **أحدث إصدار: 2.5.11 (18)** — [حمّل ملف التثبيت مباشرة (61.6 ميجابايت)](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases/download/v2.5.11/dlwaqti-news-2.5.11.apk) أو من [صفحة الإصدارات](https://github.com/HusseinMohamed99/Akhbar-Dlwaqti/releases).
-- **هواوي AppGallery:** إعادة تقديم النسخة الجديدة جارية بعد إصلاح ملاحظات المراجعة، وهنحط الرابط الرسمي هنا أول ما تتوافق.
+- **هواوي AppGallery:** نسخة 2.5.11 قيد المراجعة، وهنحط الرابط الرسمي هنا أول ما تتوافق.
 - بكل وضوح: ملف التثبيت الحالي موقّع بتوقيع تطوير (debug-signed) لحد ما يجهز توقيع الإصدار الرسمي، والتطبيق لسه مش على Google Play ولا App Store، فمفيش أرقام تحميلات أو تقييمات منشورة — ومش هنخترعها.
 
 ## التقنيات
@@ -141,7 +141,7 @@
 
 **Dlwaqti News (أخبار دلوقتي)** is an Arabic-first, Egypt-first Flutter news reader built around one idea: **visible trust**. It reads directly from official RSS feeds (Al-Masry Al-Youm, Youm7, Sky News Arabia, Al Jazeera Arabic, BBC Arabic) with a hand-rolled tolerant RSS/Atom parser — no scraping, no backend, no accounts. Every story shows its source, type, time, and original link; cross-source clustering labels stories «confirmed by N sources» or honestly «single source — not yet confirmed», and the breaking bar only fires for corroborated stories. A paste-a-claim checker, a live strip (Cairo weather, USD/EGP, 21k gold — each with source and update time), interests with source/keyword muting, a morning digest, offline cache, and full dark mode round it out. Built with Flutter + Bloc, Firebase Remote Config gates, optional Sentry, 147 tests, and GitHub Actions CI/CD.
 
-**Status, honestly:** v2.5.11 (18) is published as a GitHub Release APK (debug-signed for now); a Huawei AppGallery resubmission of the new version is in progress after addressing review feedback; not yet on Google Play or the App Store, so there are no published download counts or ratings.
+**Status, honestly:** v2.5.11 (18) is published as a GitHub Release APK (debug-signed for now); Huawei: v2.5.11 in review; not yet on Google Play or the App Store, so there are no published download counts or ratings.
 
 ---
 
